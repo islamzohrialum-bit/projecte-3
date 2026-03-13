@@ -1,18 +1,25 @@
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+class HumanPaladin extends Character {
+    #hp = 75
+    atk = 25
+    spd = 10
+
+    get maxHp() {
+        return 75;
+    }
+
+    get hp() {
+        return this.#hp;
+    }
+
+    set hp(value) {
+        this.#hp = Math.min(value, this.maxHp);
+    }
+
+    DivineAttack(enemy) {
+        let damage = this.atk * 0.70;
+        enemy.hp -= damage;
+
+        let healing = this.atk * 0.25;
+        this.hp += healing;
+    }
 }
-
-async function Menu() {
-    console.clear();
-    console.log("Carregant menú...");
-    await sleep(1000);
-    console.clear();
-
-    console.log("🎮 MENÚ PRINCIPAL\n");
-    console.log("1. Crear nou personatge");
-    console.log("2. Veure estadístiques");
-    console.log("3. Lluitar");
-    console.log("4. Sortir");
-}
-
-Menu();
