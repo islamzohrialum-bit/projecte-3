@@ -1,17 +1,17 @@
 const { Character } = require("./Character");
 
-class ElfWizzard extends Character{
-    Health = 40
-    Power = 45
-    Speed = 15
+class ElfWizzard extends Character {
+    hp = 40
+    atk = 45
+    spd = 15
 
-    FireBall(enemy){
-        let dany = this.Power * 0.100;
-        enemy.Health -= dany
+    FireBall(enemy) {
+        let damage = this.atk * 0.100;
+        enemy.hp -= damage
     }
-    ElectricShot(enemy){
-        let dany = this.Power * 0.20;
-        enemy.Health -= dany;
+    ElectricShot(enemy) {
+        let damage = this.atk * 0.20;
+        enemy.hp -= damage;
 
     }
 }
