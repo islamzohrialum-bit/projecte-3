@@ -1,20 +1,30 @@
 const prompt = require("prompt-sync")({ sigint: true });
 
-function showCharacterMenu() {
-    console.log("Crea el teu personatge: ");
-    console.log("1. Paladí Humà");
-    console.log("2. Mag Elf");
-    console.log("3. Guerrer Nan");
-    console.log("4. Arquer Mitjà");
-    return prompt("Escull una opció: ");
-}
+function menu() {
+    console.clear();
+    console.log("╔══════════════════════════════╗");
+    console.log("║        MENÚ PRINCIPAL        ║");
+    console.log("╠══════════════════════════════╣");
+    console.log("║  1.  Crear nou personatge    ║");
+    console.log("║  2.  Veure estadístiques     ║");
+    console.log("║  3.  Lluitar                 ║");
+    console.log("║  0.  Sortir                  ║");
+    console.log("╚══════════════════════════════╝");
 
-function Menu() {
-    console.log("1. Crear nou personatge");
-    console.log("2. Veure estadístiques");
-    console.log("3. Lluitar");
-    console.log("4. Sortir");
-    return prompt("Escull una opció: ");
+    return prompt("══> ");
+}
+function showCharacterMenu() {
+    console.clear();
+    console.log("╔══════════════════════════════╗");
+    console.log("║      CREACIÓ PERSONATGE      ║");
+    console.log("╠══════════════════════════════╣");
+    console.log("║  1.  Paladí Humà             ║");
+    console.log("║  2.  Mag Elf                 ║");
+    console.log("║  3.  Guerrer Nan             ║");
+    console.log("║  4.  Arquer Mitjà            ║");
+    console.log("║  0.  Sortir                  ║");
+    console.log("╚══════════════════════════════╝");
+    return prompt("══> ");
 }
 
 function createCharacter(characterOption) {
@@ -38,7 +48,7 @@ function createCharacter(characterOption) {
     }
 }
 
-switch (Menu()) {
+switch (menu()) {
     case "1":
         console.clear();
         createCharacter(showCharacterMenu());
