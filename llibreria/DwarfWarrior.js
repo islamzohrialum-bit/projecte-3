@@ -1,9 +1,9 @@
 const { Character } = require("./Character");
 
 class DwarfWarrior extends Character {
-    hp = 90
-    atk = 20
-    spd = 5
+    constructor() {
+        super("Guerrer Nan", 90, 20, 5);
+    }
 
     CatchYourBreath() {
         let healing = this.atk * 0.150;

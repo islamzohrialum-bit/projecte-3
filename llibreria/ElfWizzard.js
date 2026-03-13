@@ -1,9 +1,9 @@
 const { Character } = require("./Character");
 
 class ElfWizzard extends Character {
-    hp = 40
-    atk = 45
-    spd = 15
+    constructor() {
+        super("Mag Elf", 40, 45, 15);
+    }
 
     FireBall(enemy) {
         let damage = this.atk * 0.100;

@@ -1,15 +1,15 @@
 const { Character } = require("./Character");
 
 class RegularArcher extends Character {
-    hp = 50
-    atk = 30
-    spd = 20
+    constructor() {
+        super("Arquer Mitjà", 50, 30, 20);
+    }
 
-    PreciseShot(enemy) {
+    accurateShot(enemy) {
         let damage = this.atk * 0.100;
         enemy.hp -= damage;
     }
-    MultipleShot() {
+    multipleShot(enemy) {
         let damage = this.atk * 0.50;
         enemy.hp -= damage;
     }
