@@ -5,11 +5,11 @@ class RegularArcher extends Character {
         super("Arquer Mitjà", 50, 30, 20);
     }
 
-    accurateShot(enemy) {
+    firstAbility(enemy) {
         let damage = this.atk * 0.100;
         enemy.hp -= damage;
     }
-    multipleShot(enemy) {
+    secondAbility(enemy) {
         let damage = this.atk * 0.50;
         enemy.hp -= damage;
     }

@@ -5,11 +5,11 @@ class ElfWizzard extends Character {
         super("Mag Elf", 40, 45, 15);
     }
 
-    FireBall(enemy) {
+    firstAbility(enemy) {
         let damage = this.atk * 0.100;
         enemy.hp -= damage
     }
-    ElectricShot(enemy) {
+    secondAbility(enemy) {
         let damage = this.atk * 0.20;
         enemy.hp -= damage;
 

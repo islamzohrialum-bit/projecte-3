@@ -5,7 +5,7 @@ class HumanPaladin extends Character {
         super("Paladí Humà", 75, 25, 10);
     }
 
-    DivineAttack(enemy) {
+    firstAbility(enemy) {
         let damage = this.atk * 0.70;
         enemy.hp -= damage
         let healing = this.atk * 0.25;
@@ -16,7 +16,7 @@ class HumanPaladin extends Character {
         console.log("Vida recuperada: " + healing);
     }
 
-    LastResort(enemy) {
+    secondAbility(enemy) {
         let enemyDamage = this.atk * 1.25;
         let ownDamage = this.atk * 0.50;
 
