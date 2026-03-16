@@ -1,8 +1,4 @@
 const prompt = require("prompt-sync")({ sigint: true });
-const { RegularArcher,
-    DwarfWarrior,
-    ElfWizzard,
-    HumanPaladin } = require("llibreria");
 
 function menu(character) {
     console.clear();
