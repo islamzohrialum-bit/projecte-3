@@ -7,10 +7,9 @@ class HumanPaladin extends Character {
 
     firstAbility(enemy) {
         let damage = this.atk * 0.70;
-        enemy.hp -= damage
+        enemy.hp -= damage;
         let healing = this.atk * 0.25;
         this.heal(healing);
-        this.hp = Math.min(this.hp, this.maxHp);
         console.log("Atac diví");
         console.log("Dany fet: " + damage);
         console.log("Vida recuperada: " + healing);
