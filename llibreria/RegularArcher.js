@@ -5,10 +5,18 @@ class RegularArcher extends Character {
         super("Arquer Mitjà", 50, 30, 20);
     }
 
+    /**
+     * Procediment que fa que enemy reciveixi un 100% de damage 
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     */
     firstAbility(enemy) {
         let damage = this.atk * 0.100;
         enemy.hp -= damage;
     }
+    /**
+     * Procediment que fa que enemy reciveixi un 50% de damage
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     */
     secondAbility(enemy) {
         let damage = this.atk * 0.50;
         enemy.hp -= damage;

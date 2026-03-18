@@ -5,10 +5,21 @@ class ElfWizzard extends Character {
         super("Mag Elf", 40, 45, 15);
     }
 
+
+    /**
+     * Procediment que fa que enemy reciveixi un 100% de damage
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     * 
+     */
     firstAbility(enemy) {
         let damage = this.atk * 0.100;
         enemy.hp -= damage
     }
+
+    /**
+     * Procediment que fa que enemy reciveixi un 20% de damage
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     */
     secondAbility(enemy) {
         let damage = this.atk * 0.20;
         enemy.hp -= damage;
