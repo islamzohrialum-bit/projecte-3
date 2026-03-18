@@ -1,3 +1,5 @@
+const { TerminalUtils } = require("TerminalUtils.js");
+
 class HumanPaladin extends Character {
     #hp = 75
     atk = 25
@@ -23,3 +25,5 @@ class HumanPaladin extends Character {
         this.hp += healing;
     }
 }
+
+
