@@ -10,19 +10,19 @@ function createCharacter(characterOption) {
     switch (characterOption) {
         case "1":
             character = new HumanPaladin();
-            console.log("Has creat Paladí Humà");
+            console.log("El teu personatge és un Paladí Humà");
             break;
         case "2":
             character = new ElfWizzard();
-            console.log("Has creat Mag Elf");
+            console.log("El teu personatge és un Mag Elf");
             break;
         case "3":
             character = new DwarfWarrior();
-            console.log("Has crear Guerrer Nan");
+            console.log("El teu personatge és un Guerrer Nan");
             break;
         case "4":
             character = new RegularArcher();
-            console.log("Has creat Arquer Mitjà");
+            console.log("El teu personatge és un Arquer Mitjà");
             break;
     }
     return character;

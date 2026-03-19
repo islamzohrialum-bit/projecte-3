@@ -9,21 +9,25 @@ class ElfWizzard extends Character {
     /**
      * Procediment que fa que enemy reciveixi un 100% de damage
      * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
-     * 
+     * @param {boolean} avoided Indica si l'enemy ha evitat l'atac
      */
-    firstAbility(enemy) {
+    firstAbility(enemy, avoided) {
         let damage = this.atk * 0.100;
-        enemy.hp -= damage
+        if (!avoided) {
+            enemy.hp -= damage
+        }
     }
 
     /**
      * Procediment que fa que enemy reciveixi un 20% de damage
      * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     * @param {boolean} avoided Indica si l'enemy ha evitat l'atac
      */
-    secondAbility(enemy) {
+    secondAbility(enemy, avoided) {
         let damage = this.atk * 0.20;
-        enemy.hp -= damage;
-
+        if (!avoided) {
+            enemy.hp -= damage;
+        }
     }
 }
 

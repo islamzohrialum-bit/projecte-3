@@ -9,6 +9,8 @@ const fs = require("fs");
 let character;
 let enemy;
 let options;
+let attacker;
+let defender;
 do {
     let options = UTILS.menu(character);
     switch (options) {
@@ -23,13 +25,26 @@ do {
                 console.log("No has creat cap personatge");
                 console.log("Entrant al menú de creació de personatge...");
                 UTILS.createCharacter(UTILS.showCharacterMenu());
-            } else {
-                console.log("Seleccionant enemig...");
             }
+            console.log("Seleccionant enemig...");
             enemy = UTILS.createEnemy();
-            let attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
-            let defender = attacker === character ? enemy : character;
-            console.log(attacker === character ? "Tu ataques primer" : "L'enemig ataca primer");
+            attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
+            defender = attacker === character ? enemy : character;
+            while (character.hp > 0 && enemy.hp > 0) {
+                console.log(attacker === character ? "Tu ataques primer" : "L'enemig ataca primer");
+                if (UTILS.attackElection() === 1) {
+                    attacker.firstAbility(defender, UTILS.avoidAttack(defender));
+                } else {
+                    attacker.secondAbility(defender, UTILS.avoidAttack(defender));
+                }
+                if (attacker === character) {
+                    attacker = enemy;
+                    defender = character;
+                } else {
+                    attacker = character;
+                    defender = enemy;
+                }
+            }
             break;
         case "0":
             break;

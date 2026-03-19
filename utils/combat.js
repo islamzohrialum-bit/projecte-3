@@ -22,7 +22,17 @@ function attackElection() {
     }
 }
 
+function avoidAttack(defender) {
+    let number = Math.floor(Math.random() * 100) + 1;
+    if (number < defender.spd) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
 module.exports = {
     compareSpd,
-    attackElection
+    attackElection,
+    avoidAttack
 };

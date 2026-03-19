@@ -5,7 +5,7 @@ const { RegularArcher,
     HumanPaladin } = require("../class");
 const fs = require("fs");
 
-function directory() {
+function checkDirectory() {
     if (fs.existsSync("./Estadistiques")) {
     } else {
         fs.mkdirSync("./Estadistiques")
@@ -13,5 +13,5 @@ function directory() {
 }
 
 module.exports = {
-    directory
+    checkDirectory
 };
