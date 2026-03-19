@@ -5,6 +5,12 @@ class HumanPaladin extends Character {
         super("Paladí Humà", 75, 25, 10);
     }
 
+    /**
+     * Procediment que fa que HumanPaladin recuperi un 25% de la hp
+     * Procediment que fa que l'enemy reciveixi un 70% de damage
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     * 
+     */
     firstAbility(enemy) {
         let damage = this.atk * 0.70;
         enemy.hp -= damage;
@@ -15,6 +21,11 @@ class HumanPaladin extends Character {
         console.log("Vida recuperada: " + healing);
     }
 
+    /**
+     * Procediment que fa que HumanPaladin reciveixi un 50% de damage
+     * Procediment que fa que enemy reciveixi un 125% de damage
+     * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
+     */
     secondAbility(enemy) {
         let enemyDamage = this.atk * 1.25;
         let ownDamage = this.atk * 0.50;
