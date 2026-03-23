@@ -33,7 +33,6 @@ function showCharacterMenu() {
     return prompt("══> ");
 }
 
-func
 
 function showStadistics(params) {
     
