@@ -5,12 +5,13 @@ const { RegularArcher,
     HumanPaladin } = require("./class");
 const UTILS = require("./utils/index.js");
 const fs = require("fs");
-
+// ➵
 let character;
 let enemy;
 let options;
 let attacker;
 let defender;
+let victories_defeats; //bolean
 do {
     let options = UTILS.menu(character);
     switch (options) {
@@ -44,6 +45,12 @@ do {
                     attacker = character;
                     defender = enemy;
                 }
+            }
+            if (character.hp <= 0) {
+                console.log("Has perdut la batalla!");
+            }
+            if (enemy.hp <= 0) {
+                console.log("Has guanyat la batalla!");
             }
             break;
         case "0":

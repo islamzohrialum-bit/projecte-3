@@ -33,7 +33,13 @@ function showCharacterMenu() {
     return prompt("══> ");
 }
 
+func
+
+function showStadistics(params) {
+    
+}
 module.exports = {
     menu,
-    showCharacterMenu
+    showCharacterMenu,
+    showStadistics
 };

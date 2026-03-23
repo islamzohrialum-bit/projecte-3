@@ -15,6 +15,7 @@ class Character {
 
     set hp(value) {
         this.#hp = Math.min(value, this.#MAXHP);
+        this.#hp = Math.max(this.#hp, 0);
     }
 
     constructor(type, MAXHP, atk, spd) {
