@@ -13,14 +13,14 @@ class HumanPaladin extends Character {
      */
     firstAbility(enemy, avoided) {
         let damage = this.atk * 0.70;
-        if (!avoided) {
-            enemy.hp -= damage;
-        }
         let healing = this.atk * 0.25;
         this.heal(healing);
-        console.log("Atac diví");
-        console.log("Dany fet: " + damage);
-        console.log("Vida recuperada: " + healing);
+        if (!avoided) {
+            enemy.hp -= damage;
+            return [damage, healing, 0];
+        } else {
+            return [0, healing, 0];
+        }
     }
 
     /**
@@ -28,18 +28,18 @@ class HumanPaladin extends Character {
      * Procediment que fa que enemy reciveixi un 125% de damage
      * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
      * @param {boolean} avoided Indica si l'enemy ha evitat l'atac
+     * @returns {Array} Un array amb els danys causats [dany_enemic, curació, dany_propi]
      */
     secondAbility(enemy, avoided) {
         let enemyDamage = this.atk * 1.25;
         let ownDamage = this.atk * 0.50;
+        this.receiveDamage(ownDamage);
         if (!avoided) {
             enemy.hp -= enemyDamage;
+            return [enemyDamage, 0, ownDamage];
+        } else {
+            return [0, 0, ownDamage];
         }
-        this.receiveDamage(ownDamage);
-        console.log("Últim recurs");
-        console.log("Dany a l'enemic: " + enemyDamage);
-        console.log("Dany propi: " + ownDamage);
-
     }
 }
 

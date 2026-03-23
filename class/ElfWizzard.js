@@ -15,6 +15,9 @@ class ElfWizzard extends Character {
         let damage = this.atk * 0.100;
         if (!avoided) {
             enemy.hp -= damage
+            return [damage, 0, 0];
+        } else {
+            return [0, 0, 0];
         }
     }
 
@@ -27,6 +30,9 @@ class ElfWizzard extends Character {
         let damage = this.atk * 0.20;
         if (!avoided) {
             enemy.hp -= damage;
+            return [damage, 0, 0];
+        } else {
+            return [0, 0, 0];
         }
     }
 }
