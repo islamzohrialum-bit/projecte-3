@@ -12,6 +12,9 @@ let options;
 let attacker;
 let defender;
 let victories_defeats; //bolean
+let characterDamage = 0;
+let enemyDamage = 0;
+let damage = 0;
 do {
     let options = UTILS.menu(character);
     switch (options) {
@@ -27,16 +30,24 @@ do {
                 console.log("Entrant al menú de creació de personatge...");
                 UTILS.createCharacter(UTILS.showCharacterMenu());
             }
-            console.log("Seleccionant enemig...");
+            console.log("Seleccionant enemig..."); // temps d'espera
             enemy = UTILS.createEnemy();
             attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
             defender = attacker === character ? enemy : character;
             while (character.hp > 0 && enemy.hp > 0) {
                 console.log(attacker === character ? "Tu ataques primer" : "L'enemig ataca primer");
                 if (UTILS.attackElection() === 1) {
-                    attacker.firstAbility(defender, UTILS.avoidAttack(defender));
-                } else {
-                    attacker.secondAbility(defender, UTILS.avoidAttack(defender));
+                    if (attacker === character) {
+                        damage += attacker.firstAbility(defender, UTILS.avoidAttack(defender));
+                    } else {
+                        enemyDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender));
+                    }
+                }
+                else if (attacker === character) {
+                    damage += attacker.secondAbility(defender, UTILS.avoidAttack(defender));
+                }
+                else {
+                    enemyDamage += attacker.secondAbility(defender, UTILS.avoidAttack(defender));
                 }
                 if (attacker === character) {
                     attacker = enemy;
@@ -46,7 +57,7 @@ do {
                     defender = enemy;
                 }
             }
-            if (character.hp <= 0) {
+            if (character.hp <= 0 || (enemy.hp <= 0 && character.hp <= 0)) {
                 console.log("Has perdut la batalla!");
             }
             if (enemy.hp <= 0) {

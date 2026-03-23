@@ -13,6 +13,7 @@ class DwarfWarrior extends Character {
     firstAbility() {
         let healing = this.atk * 0.150;
         this.hp += healing;
+        return [0, healing, 0];
     }
     /**
      * Procediment que fa que enemy reciveixi un 100% de damage
@@ -23,6 +24,9 @@ class DwarfWarrior extends Character {
         let damage = this.atk * 0.100;
         if (!avoided) {
             enemy.hp -= damage;
+            return [damage, 0, 0];
+        } else {
+            return [0, 0, 0];
         }
     }
 }
