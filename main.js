@@ -38,16 +38,18 @@ do {
                 console.log(attacker === character ? "Tu ataques primer" : "L'enemig ataca primer");
                 if (UTILS.attackElection() === 1) {
                     if (attacker === character) {
-                        damage += attacker.firstAbility(defender, UTILS.avoidAttack(defender));
+                        characterDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
+                        damage += characterDamage;
                     } else {
-                        enemyDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender));
+                        enemyDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
                     }
                 }
                 else if (attacker === character) {
-                    damage += attacker.secondAbility(defender, UTILS.avoidAttack(defender));
+                    characterDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
+                    damage += characterDamage;
                 }
                 else {
-                    enemyDamage += attacker.secondAbility(defender, UTILS.avoidAttack(defender));
+                    enemyDamage += attacker.secondAbility(defender, UTILS.avoidAttack(defender))[0];
                 }
                 if (attacker === character) {
                     attacker = enemy;
@@ -59,10 +61,14 @@ do {
             }
             if (character.hp <= 0 || (enemy.hp <= 0 && character.hp <= 0)) {
                 console.log("Has perdut la batalla!");
+                victories_defeats = false;
             }
             if (enemy.hp <= 0) {
                 console.log("Has guanyat la batalla!");
+                victories_defeats = true;
             }
+        let characterHp = character.hp < 0 ? 0 : character.hp;
+        let enemyHp = enemy.hp < 0 ? 0 : enemy.hp;
             break;
         case "0":
             break;

@@ -1,15 +1,18 @@
 const { Character } = require("./Character");
 
 class HumanPaladin extends Character {
+    /**
+     * Constructor de la classe HumanPaladin, que hereta de Character i estableix els atributs específics d'aquesta classe
+     */
     constructor() {
         super("Paladí Humà", 75, 25, 10);
     }
 
     /**
-     * Procediment que fa que HumanPaladin recuperi un 25% de la hp
-     * Procediment que fa que l'enemy reciveixi un 70% de damage
      * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
      * @param {boolean} avoided Indica si l'enemy ha evitat l'atac
+     * @return {Array} Un array amb els danys causats [dany_enemic, curació, dany_propi]
+     * @description Procediment que fa que HumanPaladin reciveixi un 25% de la hp i enemy reciveixi un 70% de damage
      */
     firstAbility(enemy, avoided) {
         let damage = this.atk * 0.70;
@@ -24,11 +27,10 @@ class HumanPaladin extends Character {
     }
 
     /**
-     * Procediment que fa que HumanPaladin reciveixi un 50% de damage
-     * Procediment que fa que enemy reciveixi un 125% de damage
      * @param {Character} enemy El personatge que reciveix la penalitzacio de damage en el tant % especificat
      * @param {boolean} avoided Indica si l'enemy ha evitat l'atac
      * @returns {Array} Un array amb els danys causats [dany_enemic, curació, dany_propi]
+     * @description Procediment que fa que HumanPaladin reciveixi un 50% de damage i enemy reciveixi un 125% de damage
      */
     secondAbility(enemy, avoided) {
         let enemyDamage = this.atk * 1.25;
