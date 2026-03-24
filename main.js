@@ -38,8 +38,8 @@ do {
                 console.log(attacker === character ? "Tu ataques primer" : "L'enemig ataca primer");
                 if (UTILS.attackElection() === 1) {
                     if (attacker === character) {
-                        characterDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
-                        damage += characterDamage;
+                        damage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
+                        characterDamage += damage;
                     } else {
                         enemyDamage += attacker.firstAbility(defender, UTILS.avoidAttack(defender))[0];
                     }

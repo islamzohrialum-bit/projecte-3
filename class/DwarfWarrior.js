@@ -28,7 +28,7 @@ class DwarfWarrior extends Character {
     secondAbility(enemy, avoided) {
         let damage = this.atk * 1.00;
         if (!avoided) {
-            enemy.hp -= damage;
+            enemy.receiveDamage(damage);
             return [damage, 0, 0];
         } else {
             return [0, 0, 0];
