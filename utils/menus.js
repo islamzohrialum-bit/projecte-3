@@ -2,9 +2,15 @@ const prompt = require("prompt-sync")({ sigint: true });
 const { RegularArcher,
     DwarfWarrior,
     ElfWizzard,
-    HumanPaladin } = require("../class");
+    HumanPaladin, 
+    Character} = require("../class");
 
-function menu(character) {
+/**
+ * menú principal del joc, on l'usuari pot crear un personatge, veure les estadístiques o lluitar contra un enemic
+ * @param {Character} character 
+ * @returns retorna la opcio de l'usuari del menú principal
+ */
+    function menu(character) {
     console.log("╔══════════════════════════════╗");
     console.log("║        MENÚ PRINCIPAL        ║");
     console.log("╠══════════════════════════════╣");
@@ -20,6 +26,11 @@ function menu(character) {
 
     return prompt("══> ");
 }
+
+/**
+ * Menú de creació de personatge, on l'usuari pot elegir entre 4 classes diferents per crear el seu personatge
+ * @returns retorna l'opció de l'usuari
+ */
 function showCharacterMenu() {
     console.log("╔══════════════════════════════╗");
     console.log("║      CREACIÓ PERSONATGE      ║");
