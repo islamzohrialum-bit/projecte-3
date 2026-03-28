@@ -18,13 +18,10 @@ class HumanPaladin extends Character {
         let damage = this.atk * 0.70;
         let healing = this.atk * 0.25;
         this.heal(healing);
-        console.log("S'ha curat " + healing + " de hp!");
         if (!avoided) {
             enemy.receiveDamage(damage);
-            console.log("Ha causat " + damage + " de dany!");
             return [damage, healing, 0];
         } else {
-            console.log("Ha evitat l'atac!");
             return [0, healing, 0];
         }
     }
@@ -39,13 +36,10 @@ class HumanPaladin extends Character {
         let enemyDamage = this.atk * 1.25;
         let ownDamage = this.atk * 0.50;
         this.receiveDamage(ownDamage);
-        console.log("S'ha causat " + ownDamage + " de dany a si mateix!");
         if (!avoided) {
             enemy.receiveDamage(enemyDamage);
-            console.log("Ha causat " + enemyDamage + " de dany!");
             return [enemyDamage, 0, ownDamage];
         } else {
-            console.log("Ha evitat l'atac!");
             return [0, 0, ownDamage];
         }
     }

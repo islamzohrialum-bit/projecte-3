@@ -22,9 +22,12 @@ function attackElection() {
     }
 }
 
-function avoidAttack(defender) {
+function avoidAttack(defender, character) {
     let number = Math.floor(Math.random() * 100) + 1;
+    
     if (number < defender.spd) {
+        if (defender === character) console.log("Has evitat l'atac de l'enemig!");
+        else console.log("L'enemig ha evitat el teu atac!");
         return true;
     } else {
         return false;

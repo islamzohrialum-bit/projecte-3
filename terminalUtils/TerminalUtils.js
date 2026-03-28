@@ -89,6 +89,14 @@ class TerminalUtils {
     static write(text, textColor = "", fonsColor = "") {
         this.#print(text, textColor, fonsColor, false);
     }
+    
+    static async typewriter(text, delay = 50, textColor = "", fonsColor = "") {
+    for (let i = 0; i < text.length; i++) {
+        this.write(text[i], textColor, fonsColor);
+        await this.espera(delay);
+    }
+    console.log(); // salto de línea al final
+}
 }
 
 module.exports.TerminalUtils = TerminalUtils;

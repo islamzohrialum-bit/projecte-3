@@ -4,6 +4,7 @@ const { RegularArcher,
     DwarfWarrior,
     ElfWizzard,
     HumanPaladin } = require("../class");
+const { TerminalUtils } = require("../terminalUtils/TerminalUtils.js");
 
 function createCharacter(characterOption) {
     let character = undefined;
@@ -37,7 +38,7 @@ function createEnemy() {
             break;
         case 2:
             enemy = new ElfWizzard();
-            console.log("L'enemig és un Mag Elf"); 
+            console.log("L'enemig és un Mag Elf");
             break;
         case 3:
             enemy = new DwarfWarrior();

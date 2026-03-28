@@ -19,10 +19,8 @@ class ElfWizzard extends Character {
         let damage = this.atk * 1.00;
         if (!avoided) {
             enemy.receiveDamage(damage);
-            console.log("Ha causat " + damage + " de dany!");
             return [damage, 0, 0];
         } else {
-            console.log("Ha evitat l'atac!");
             return [0, 0, 0];
         }
     }
@@ -38,10 +36,8 @@ class ElfWizzard extends Character {
         let damage = this.atk * 0.20;
         if (!avoided) {
             enemy.receiveDamage(damage);
-            console.log("Ha causat " + damage + " de dany!");
             return [damage, 0, 0];
         } else {
-            console.log("Ha evitat l'atac!");
             return [0, 0, 0];
         }
     }
