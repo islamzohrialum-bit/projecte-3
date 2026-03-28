@@ -34,6 +34,7 @@ function avoidAttack(defender, character) {
     }
 }
 
+
 module.exports = {
     compareSpd,
     attackElection,
