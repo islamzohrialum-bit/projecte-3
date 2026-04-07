@@ -1,4 +1,5 @@
 const prompt = require("prompt-sync")({ sigint: true });
+const { TerminalUtils } = require("../terminalUtils/TerminalUtils.js");
 const { RegularArcher,
     DwarfWarrior,
     ElfWizzard,
@@ -26,8 +27,8 @@ function avoidAttack(defender, character) {
     let number = Math.floor(Math.random() * 100) + 1;
     
     if (number < defender.spd) {
-        if (defender === character) console.log("Has evitat l'atac de l'enemig!");
-        else console.log("L'enemig ha evitat el teu atac!");
+        if (defender === character) TerminalUtils.log("Has evitat l'atac de l'enemig!");
+        else TerminalUtils.typewriter(TerminalUtils.color("L'enemig ha evitat el teu atac!", ));
         return true;
     } else {
         return false;

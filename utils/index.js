@@ -7,5 +7,5 @@ module.exports = {
     ...COMBAT,
     ...MENUS,
     ...CREATION,
-    ...FILES
+    ...FILES,
 };

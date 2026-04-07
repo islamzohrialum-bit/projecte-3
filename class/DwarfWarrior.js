@@ -15,7 +15,7 @@ class DwarfWarrior extends Character {
      * @description Procediment que fa que DwarftWarrior recuperi un 150% de hp
      */
     firstAbility() {
-        let healing = this.atk * 0.150;
+        let healing = this.atk * 1.50;
         this.hp += healing;
         return [0, healing, 0];
     }

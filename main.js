@@ -5,6 +5,7 @@ const { RegularArcher,
     HumanPaladin } = require("./class");
 const { TerminalUtils } = require("./terminalUtils/TerminalUtils.js");
 const UTILS = require("./utils/index.js");
+const { COLOR } = require("./utils/colors.js");
 const fs = require("fs");
 
 async function main() {
