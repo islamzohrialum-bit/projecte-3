@@ -90,13 +90,26 @@ class TerminalUtils {
         this.#print(text, textColor, fonsColor, false);
     }
 
-    static async typewriter(text, delay = 50, textColor = "", fonsColor = "") {
-        for (let i = 0; i < text.length; i++) {
-            this.write(text[i], textColor, fonsColor);
-            await this.espera(delay);
+    static async typewriter(text, delay = 50) {
+    let i = 0;
+
+    while (i < text.length) {
+
+        if (text[i] === "\x1b") {
+            let end = text.indexOf("m", i);
+            let ansiCode = text.slice(i, end + 1);
+            process.stdout.write(ansiCode);
+            i = end + 1;
+            continue;
         }
-        console.log();
+        process.stdout.write(text[i]);
+        await this.espera(delay);
+        i++;
     }
+
+    console.log();
+}
+
 
     /**
  * Genera una cadena de text amb codis ANSI aplicant color de text i/o color de fons.

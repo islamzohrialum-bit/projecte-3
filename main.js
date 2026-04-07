@@ -51,7 +51,7 @@ async function main() {
                 attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
                 defender = attacker === character ? enemy : character;
                 do {
-                    console.log(attacker === character ? "És el teu torn" : "És el torn de l'enemig");
+                    await TerminalUtils.typewriter(attacker === character ? "És el teu torn" : "És el torn de l'enemig", 50);
                     if (UTILS.attackElection() === 1) {
                         if (attacker === character) {
                             infoRound = attacker.firstAbility(defender, UTILS.avoidAttack(defender, character));
@@ -61,17 +61,22 @@ async function main() {
                             totalHealing += healing;
                             characterDamage += damage;
                             if (damage !== 0) {
-                                TerminalUtils.typewriter("Has causat " + TerminalUtils.color(damage, yellow) + " de dany a l'enemig", 50);
+                                await TerminalUtils.typewriter("Has causat " + TerminalUtils.color(damage, yellow) + " de dany a l'enemig", 50);
                                 await TerminalUtils.espera(500);
-                                console.log("La vida de l'enemig és de " + TerminalUtils.color(defender.hp, lightPurple));
+                                await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(defender.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                             if (healing !== 0) {
-                                TerminalUtils.log("T'has curat " + TerminalUtils.color(healing, yellow) + " de vida");
-                                console.log("La teva vida és de " + attacker.hp);
+                                await TerminalUtils.typewriter("T'has curat " + TerminalUtils.color(healing, yellow) + " de vida", 50);
+                                await TerminalUtils.espera(500);
+                                await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                             if (ownDamage !== 0) {
-                                console.log("Has rebut " + ownDamage + " de dany en el procés");
-                                console.log("La teva vida és de " + attacker.hp);   
+                                await TerminalUtils.typewriter("Has rebut " + TerminalUtils.color(ownDamage, yellow) + " de dany en el procés", 50);
+                                await TerminalUtils.espera(500);
+                                await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                         } else {
                             infoRound = attacker.firstAbility(defender, UTILS.avoidAttack(defender, character));
@@ -80,16 +85,22 @@ async function main() {
                             ownDamage = infoRound[2];
                             enemyDamage += damage;
                             if (damage !== 0) {
-                                console.log("L'enemig t'ha causat " + damage + " de dany");
-                                console.log("La teva vida és de " + defender.hp);
+                                await TerminalUtils.typewriter("L'enemig t'ha causat " + TerminalUtils.color(damage, yellow) + " de dany", 50);
+                                await TerminalUtils.espera(500);
+                                await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(defender.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                             if (healing !== 0) {
-                                console.log("L'enemig s'ha curat " + healing + " de vida");
-                                console.log("La vida de l'enemig és de " + attacker.hp);
+                                await TerminalUtils.typewriter("L'enemig s'ha curat " + TerminalUtils.color(healing, yellow) + " de vida", 50);
+                                await TerminalUtils.espera(500);
+                                await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                             if (ownDamage !== 0) {
-                                console.log("L'enemig ha rebut " + ownDamage + " de dany en el procés");
-                                console.log("La vida de l'enemig és de " + attacker.hp);
+                                await TerminalUtils.typewriter("L'enemig ha rebut " + TerminalUtils.color(ownDamage, yellow) + " de dany en el procés", 50);
+                                await TerminalUtils.espera(500);
+                                await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                                await TerminalUtils.espera(500);
                             }
                         }
                     }
@@ -101,16 +112,22 @@ async function main() {
                         totalHealing += healing;
                         characterDamage += damage;
                         if (damage !== 0) {
-                            console.log("Has causat " + damage + " de dany a l'enemig");
-                            console.log("La vida de l'enemig és de " + defender.hp);
+                            await TerminalUtils.typewriter("Has causat " + TerminalUtils.color(damage, yellow) + " de dany a l'enemig", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(defender.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                         if (healing !== 0) {
-                            console.log("T'has curat " + healing + " de vida");
-                            console.log("La teva vida és de " + attacker.hp);
+                            await TerminalUtils.typewriter("T'has curat " + TerminalUtils.color(healing, yellow) + " de vida", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                         if (ownDamage !== 0) {
-                            console.log("Has rebut " + ownDamage + " de dany en el procés");
-                            console.log("La teva vida és de " + attacker.hp);
+                            await TerminalUtils.typewriter("Has rebut " + TerminalUtils.color(ownDamage, yellow) + " de dany en el procés", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                     }
                     else {
@@ -120,16 +137,22 @@ async function main() {
                         ownDamage = infoRound[2];
                         enemyDamage += damage;
                         if (damage !== 0) {
-                            console.log("L'enemig t'ha causat " + damage + " de dany");
-                            console.log("La teva vida és de " + defender.hp);
+                            await TerminalUtils.typewriter("L'enemig t'ha causat " + TerminalUtils.color(damage, yellow) + " de dany", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(defender.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                         if (healing !== 0) {
-                            console.log("L'enemig s'ha curat " + healing + " de vida");
-                            console.log("La vida de l'enemig és de " + attacker.hp);
+                            await TerminalUtils.typewriter("L'enemig s'ha curat " + TerminalUtils.color(healing, yellow) + " de vida", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                         if (ownDamage !== 0) {
-                            console.log("L'enemig ha rebut " + ownDamage + " de dany en el procés");
-                            console.log("La vida de l'enemig és de " + attacker.hp);
+                            await TerminalUtils.typewriter("L'enemig ha rebut " + TerminalUtils.color(ownDamage, yellow) + " de dany en el procés", 50);
+                            await TerminalUtils.espera(500);
+                            await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
+                            await TerminalUtils.espera(500);
                         }
                     }
                     if (attacker === character) {
@@ -139,18 +162,19 @@ async function main() {
                         attacker = character;
                         defender = enemy;
                     }
+                    await TerminalUtils.espera(1500);
                     if (character.hp <= 0 || (enemy.hp <= 0 && character.hp <= 0)) {
-                        console.log("Has perdut la batalla!");
+                        await TerminalUtils.typewriter("Has perdut la batalla!", 50);
                         victories_defeats = "Derrota";
                     }
                     if (enemy.hp <= 0) {
-                        console.log("Has guanyat la batalla!");
+                        await TerminalUtils.typewriter("Has guanyat la batalla!", 50);
                         victories_defeats = "Victoria";
                     }
                     characterHp = character.hp < 0 ? 0 : character.hp;
                     enemyHp = enemy.hp < 0 ? 0 : enemy.hp;
                 } while (character.hp > 0 && enemy.hp > 0);
-                console.log("Has causat un total de " + characterDamage + " de danys i has rebut un total de " + enemyDamage + " de dany");
+                await TerminalUtils.typewriter("Has causat un total de " + TerminalUtils.color(characterDamage, yellow) + " de danys i has rebut un total de " + TerminalUtils.color(enemyDamage, yellow) + " de dany", 50);
                 break;
             case "0":
                 break;
