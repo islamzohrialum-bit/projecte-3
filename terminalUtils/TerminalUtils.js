@@ -89,14 +89,48 @@ class TerminalUtils {
     static write(text, textColor = "", fonsColor = "") {
         this.#print(text, textColor, fonsColor, false);
     }
-    
+
     static async typewriter(text, delay = 50, textColor = "", fonsColor = "") {
-    for (let i = 0; i < text.length; i++) {
-        this.write(text[i], textColor, fonsColor);
-        await this.espera(delay);
+        for (let i = 0; i < text.length; i++) {
+            this.write(text[i], textColor, fonsColor);
+            await this.espera(delay);
+        }
+        console.log();
     }
-    console.log(); // salto de línea al final
-}
+
+    /**
+ * Genera una cadena de text amb codis ANSI aplicant color de text i/o color de fons.
+ * 
+ * A diferència dels mètodes "log()" i "write()", aquest mètode no imprimeix res per pantalla,
+ * sinó que retorna el text amb els codis de color incrustats. Això permet concatenar-lo
+ * dins d'altres cadenes o utilitzar-lo en efectes com `typewriter()`.
+ * 
+ * @param {string} text El text que es vol colorejar.
+ * @param {string} [textColor=""] Color del text en format hexadecimal (per exemple, `#FFCC00`).
+ * @param {string} [fonsColor=""] Color de fons en format hexadecimal (per exemple, `#000000`).
+ * 
+ * @returns {string} El text proporcionat amb els codis ANSI aplicats i el reset final.
+ * 
+ * @example
+ * // Mostrar un número en groc dins d'una frase
+ * console.log("Has causat " + TerminalUtils.color("25", "#FFFF00") + " de dany.");
+ */
+    static color(text, textColor = "", fonsColor = "") {
+        let color = "";
+
+        if (textColor !== "") {
+            let tc = TerminalUtils.#hexRGBToDecimalRGB(textColor);
+            color += `\x1b[38;2;${tc[0]};${tc[1]};${tc[2]}m`;
+        }
+
+        if (fonsColor !== "") {
+            let fc = TerminalUtils.#hexRGBToDecimalRGB(fonsColor);
+            color += `\x1b[48;2;${fc[0]};${fc[1]};${fc[2]}m`;
+        }
+
+        return color + text + "\x1b[0m";
+    }
+
 }
 
 module.exports.TerminalUtils = TerminalUtils;
