@@ -52,23 +52,31 @@ async function main() {
                 attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
                 defender = attacker === character ? enemy : character;
                 do {
-                    await TerminalUtils.typewriter(attacker === character ? "És el teu torn" : "És el torn de l'enemig", 50);
+                    await TerminalUtils.typewriter(attacker === character ? TerminalUtils.color("És el teu torn", COLOR.turnPlayer) : TerminalUtils.color("És el torn de l'enemig", COLOR.turnEnemy), 50);
                     if (UTILS.attackElection() === 1) {
                         if (attacker === character) {
-                            infoRound = attacker.firstAbility(defender, UTILS.avoidAttack(defender, character));
+                            let avoided = UTILS.avoidAttack(defender);
+                            if (avoided) {
+                                if (defender === character) {
+                                    await TerminalUtils.typewriter("Has evitat l'atac de l'enemic!", 50);
+                                } else {
+                                    await TerminalUtils.typewriter("L'enemic ha evitat el teu atac!", 50);
+                                }
+                            }
+                            infoRound = attacker.firstAbility(defender, avoided);
                             damage = infoRound[0];
                             healing = infoRound[1];
                             ownDamage = infoRound[2];
                             totalHealing += healing;
                             characterDamage += damage;
                             if (damage !== 0) {
-                                await TerminalUtils.typewriter("Has causat " + TerminalUtils.color(damage, yellow) + " de dany a l'enemig", 50);
+                                await TerminalUtils.typewriter("Has causat " + TerminalUtils.color(damage, COLOR.damageDealt) + " de dany a l'enemig", 50);
                                 await TerminalUtils.espera(500);
-                                await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(defender.hp, lightPurple), 50);
+                                await TerminalUtils.typewriter("La vida de l'enemig és de " + TerminalUtils.color(defender.hp, COLOR.hpEnemy), 50);
                                 await TerminalUtils.espera(500);
                             }
                             if (healing !== 0) {
-                                await TerminalUtils.typewriter("T'has curat " + TerminalUtils.color(healing, yellow) + " de vida", 50);
+                                await TerminalUtils.typewriter("T'has curat " + TerminalUtils.color(healing, COLOR.healing) + " de vida", 50);
                                 await TerminalUtils.espera(500);
                                 await TerminalUtils.typewriter("La teva vida és de " + TerminalUtils.color(attacker.hp, lightPurple), 50);
                                 await TerminalUtils.espera(500);
@@ -106,7 +114,15 @@ async function main() {
                         }
                     }
                     else if (attacker === character) {
-                        infoRound = attacker.secondAbility(defender, UTILS.avoidAttack(defender, character));
+                        let avoided = UTILS.avoidAttack(defender);
+                        if (avoided) {
+                            if (defender === character) {
+                                await TerminalUtils.typewriter("Has evitat l'atac de l'enemic!", 50);
+                            } else {
+                                await TerminalUtils.typewriter("L'enemic ha evitat el teu atac!", 50);
+                            }
+                        }
+                        infoRound = attacker.firstAbility(defender, avoided);
                         damage = infoRound[0];
                         healing = infoRound[1];
                         ownDamage = infoRound[2];
