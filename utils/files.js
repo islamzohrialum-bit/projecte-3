@@ -37,6 +37,8 @@ function getPath(characterType){
     let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1); 
     let pathGame ="./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";    
     let pathTotal ="./stadistics/" + characterType + "/" + "total" + characterType + ".csv";
+    
+    return [pathGame,pathTotal]
 }
 
 
@@ -51,9 +53,13 @@ function getPath(characterType){
  * @param {number} damage_received - El dany total rebut pel jugador
     * @description Guarda les estadístiques de la partida en un fitxer de text
  */
-function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received) {
-    
+function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received,characterType) {
+let paths = getPath(characterType);
+let pathGame = paths[0];
+let pathTotal = paths[1];
+
 }
+
 
 
 
