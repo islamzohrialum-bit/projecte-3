@@ -78,7 +78,7 @@ function showCharacterMenu() {
  * @param {String} statsFile Ruta de l'arxiu CSV de partides
  * @description Mostra les últimes 10 partides del personatge actual llegint el CSV
  */
-async function showStadistics(statsFile) {
+function showStadistics(statsFile) {
     if (!fs.existsSync(statsFile)) {
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
         TerminalUtils.write("║  ", COLOR.menuBorder);
@@ -102,20 +102,20 @@ async function showStadistics(statsFile) {
 
     while (i < lines.length && counter < max) {
         let line = lines[i];
-        if (!line.trim()) { 
-            i++; 
-            continue; 
+        if (!line.trim()) {
+            i++;
+            continue;
         }
 
         let fields = line.split(";");
         let game = {
-            date:           fields[0],
-            timePlayed:     fields[1],
-            enemy:          fields[2],
-            victoryDefeat:  fields[3],
-            hp:             fields[4],
-            enemyHp:        fields[5],
-            totalDamage:    fields[6],
+            date: fields[0],
+            timePlayed: fields[1],
+            enemy: fields[2],
+            victoryDefeat: fields[3],
+            hp: fields[4],
+            enemyHp: fields[5],
+            totalDamage: fields[6],
             damageReceived: fields[7]
         };
 
@@ -171,8 +171,68 @@ async function showStadistics(statsFile) {
     prompt(TerminalUtils.color("ENTER per tornar al menú...   ", COLOR.menuOption));
 }
 
+/**
+ * @param {String} totalStatsFile Ruta de l'arxiu CSV de estadístiques totals
+ * @description Mostra les estadístiques totals del personatge actual llegint el CSV
+ */
+function showTotalStadistics(totalStatsFile) {
+    if (!fs.existsSync(totalStatsFile)) {
+        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
+        TerminalUtils.write("║  ", COLOR.menuBorder);
+        TerminalUtils.write("No hi ha estadístiques totals.", COLOR.defeat);
+        TerminalUtils.log("  ║", COLOR.menuBorder);
+        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        return;
+    }
+
+    let buffer = fs.readFileSync(totalStatsFile);
+    let lines = buffer.toString().split(/\r?\n/);
+
+    if (lines.length < 2 || !lines[1].trim()) {
+        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
+        TerminalUtils.write("║  ", COLOR.menuBorder);
+        TerminalUtils.write("No hi ha estadístiques totals.", COLOR.defeat);
+        TerminalUtils.log("  ║", COLOR.menuBorder);
+        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        return;
+    }
+
+    let fields = lines[1].split(";");
+    let stats = {
+        totalGames: fields[0],
+        totalVictories: fields[1],
+        totalDefeats: fields[2],
+        totalTimePlayed: fields[3]
+    };
+
+    TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
+    TerminalUtils.write("║    ", COLOR.menuBorder);
+    TerminalUtils.write("ESTADÍSTIQUES TOTALS", COLOR.menuTitle);
+    TerminalUtils.log("    ║", COLOR.menuBorder);
+    TerminalUtils.log("╠══════════════════════════════╣", COLOR.menuBorder);
+
+    TerminalUtils.write("║  ", COLOR.menuBorder);
+    TerminalUtils.write("Partides totals: ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalGames, COLOR.menuOption) + "        ║", COLOR.menuBorder);
+
+    TerminalUtils.write("║  ", COLOR.menuBorder);
+    TerminalUtils.write("Victòries:       ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalVictories, COLOR.victory) + "        ║", COLOR.menuBorder);
+
+    TerminalUtils.write("║  ", COLOR.menuBorder);
+    TerminalUtils.write("Derrotes:        ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalDefeats, COLOR.defeat) + "        ║", COLOR.menuBorder);
+
+    TerminalUtils.write("║  ", COLOR.menuBorder);
+    TerminalUtils.write("Temps total:     ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalTimePlayed, COLOR.menuOption) + " segons  ║", COLOR.menuBorder);
+
+    TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+}
+
 module.exports = {
     menu,
     showCharacterMenu,
-    showStadistics
+    showStadistics,
+    showTotalStadistics
 };
