@@ -15,20 +15,28 @@ function checkDirectory() {
     }
 }
 
+
+
+
+
+
 /**
  * @param {string} date - La data de la partida
  * @param {string} time_played - El temps que ha durat la partida
  * @param {string} enemy - El tipus d'enemig al que s'ha enfrontat el jugador
  * @param {boolean} victory_defeat - Indica si el jugador ha guanyat o perdut la partida
- * @param {number} hp - La vida del jugador
- * @param {number} enemy_hp - La vida de l'enemig
+ * @param {number} final_hp - La vida del jugador
+ * @param {number} final_enemy_hp - La vida de l'enemig
  * @param {number} total_damage - El dany total causat pel jugador
  * @param {number} damage_received - El dany total rebut pel jugador
     * @description Guarda les estadístiques de la partida en un fitxer de text
  */
-function saveData(date, time_played, enemy, victory_defeat, hp, enemy_hp, total_damage, damage_received) {
+function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received) {
     
 }
+
+
+
 
 module.exports = {
     checkDirectory,
