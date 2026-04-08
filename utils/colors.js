@@ -12,7 +12,7 @@ const COLOR = {
     damageDealt:  "#FF6B6B",  // dany causat a l'enemic
     damageRecv:   "#D95323",  // dany rebut
     healing:      "#6BFF9E",  // curació
-    hpPlayer:     "#A8D8FF",  // vida del jugador
+    hpCharacter:  "#A8D8FF",  // vida del jugador
     hpEnemy:      "#FF9E6B",  // vida de l'enemic
 
     // esquivar
@@ -23,8 +23,13 @@ const COLOR = {
     defeat:       "#C0392B",  // derrota
 
     // Personatges
-    charName:     "#C39BD3",  // nom del personatge
+    characterName:     "#C39BD3",  // nom del personatge
     enemyName:    "#E59866",  // nom de l'enemic
+
+    humanPaladin:  "#F7DC6F", 
+    elfWizzard:    "#82E0AA", 
+    dwarfWarrior:  "#E59866",  
+    regularArcher: "#85C1E9",  
 }
 
 module.exports = { COLOR };

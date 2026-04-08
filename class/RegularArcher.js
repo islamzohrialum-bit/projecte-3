@@ -5,7 +5,7 @@ class RegularArcher extends Character {
      * Constructor de la classe RegularArcher, que hereta de Character i estableix els atributs específics d'aquesta classe
     */
     constructor() {
-        super("Arquer Mitjà", 50, 30, 20);
+        super("RegularArcher", "Arquer Mitjà", 50, 30, 20);
     }
 
     /**

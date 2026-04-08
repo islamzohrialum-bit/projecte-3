@@ -34,7 +34,8 @@ class Character {
      * @param {Number} spd velocitat del personatge
      * @description Constructor de la classe Character, que estableix els atributs comuns a tots els personatges i assegura que el valor de hp comenci al MAXHP
      */
-    constructor(type, MAXHP, atk, spd) {
+    constructor(fileType, type, MAXHP, atk, spd) {
+        this.fileType = fileType;
         this.type = type;
         this.#MAXHP = MAXHP;
         this.#hp = MAXHP;

@@ -7,7 +7,7 @@ class DwarfWarrior extends Character {
      * Constructor de la classe DwarfWarrior, que hereta de Character i estableix els atributs específics d'aquesta classe
      */
     constructor() {
-        super("Guerrer Nan", 90, 20, 5);
+        super("DwarfWarrior", "Guerrer Nan", 90, 20, 5);
     }
 
     /**

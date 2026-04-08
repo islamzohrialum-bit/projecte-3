@@ -5,7 +5,7 @@ class ElfWizzard extends Character {
      * Constructor de la classe ElfWizzard, que hereta de Character i estableix els atributs específics d'aquesta classe
      */
     constructor() {
-        super("Mag Elf", 40, 45, 15);
+        super("ElfWizzard", "Mag Elf", 40, 45, 15);
     }
 
 
