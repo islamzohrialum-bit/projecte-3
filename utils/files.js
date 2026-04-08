@@ -8,12 +8,25 @@ const fs = require("fs");
 /**
  * @description Comprova si existeix el directori "Estadistiques" i el crea si no existeix
  */
-function checkDirectory() {
-    if (fs.existsSync("./Estadistiques")) {
+function checkDirectory(characterType) {
+    let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1);
+
+    if (fs.existsSync("./stadistics")) {
     } else {
-        fs.mkdirSync("./Estadistiques")
+        fs.mkdirSync("./stadistics")
     }
-}
+
+    if (fs.existsSync("./stadistics/" + characterType + "/" + lowerCharacterType + ".csv")){   
+    } else {
+        fs.mkdirSync("./stadistics/" + characterType + "/" + lowerCharacterType + ".csv")} 
+    
+    if (fs.existsSync("./stadistics/" + characterType + "/" + "total" + characterType + ".csv")){   
+    } else {
+        fs.mkdirSync("./stadistics/" + characterType + "/" + "total" + characterType + ".csv")} 
+  
+    }
+
+
 
 const HEADERS = {
     games: "date;time_played;enemy;victory_defeat;final_hp;final_enemy_hp",
@@ -22,9 +35,8 @@ const HEADERS = {
 
 function getPath(characterType){
     let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1); 
-    let path ="./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";    
-    
-
+    let pathGame ="./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";    
+    let pathTotal ="./stadistics/" + characterType + "/" + "total" + characterType + ".csv";
 }
 
 
