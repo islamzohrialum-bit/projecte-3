@@ -30,7 +30,11 @@ function attackElection() {
  */
 function avoidAttack(defender) {
     let number = Math.floor(Math.random() * 100) + 1;
-    return number < defender.spd;
+    if (number < defender.spd) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 

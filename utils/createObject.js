@@ -5,48 +5,49 @@ const { RegularArcher,
     ElfWizzard,
     HumanPaladin } = require("../class");
 const { TerminalUtils } = require("../terminalUtils/TerminalUtils.js");
+const COLOR = require("./colors.js").COLOR;
 
-function createCharacter(characterOption) {
+async function createCharacter(characterOption) {
     let character = undefined;
     switch (characterOption) {
         case "1":
             character = new HumanPaladin();
-            console.log("El teu personatge és un Paladí Humà");
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Paladí Humà", COLOR.humanPaladin), 50);
             break;
         case "2":
             character = new ElfWizzard();
-            console.log("El teu personatge és un Mag Elf");
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Mag Elf", COLOR.elfWizzard), 50);
             break;
         case "3":
             character = new DwarfWarrior();
-            console.log("El teu personatge és un Guerrer Nan");
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Guerrer Nan", COLOR.dwarfWarrior), 50);
             break;
         case "4":
             character = new RegularArcher();
-            console.log("El teu personatge és un Arquer Mitjà");
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Arquer Mitjà", COLOR.regularArcher), 50);
             break;
     }
     return character;
 }
-function createEnemy() {
+async function createEnemy() {
     let number = Math.floor(Math.random() * 4) + 1;
     let enemy;
     switch (number) {
         case 1:
             enemy = new HumanPaladin();
-            console.log("L'enemig és un Paladí Humà");
+            await TerminalUtils.typewriter("L'enemig és un " + TerminalUtils.color("Paladí Humà", COLOR.humanPaladin), 50);
             break;
         case 2:
             enemy = new ElfWizzard();
-            console.log("L'enemig és un Mag Elf");
+            await TerminalUtils.typewriter("L'enemig és un " + TerminalUtils.color("Mag Elf", COLOR.elfWizzard), 50);
             break;
         case 3:
             enemy = new DwarfWarrior();
-            console.log("L'enemig és un Guerrer Nan");
+            await TerminalUtils.typewriter("L'enemig és un " + TerminalUtils.color("Guerrer Nan", COLOR.dwarfWarrior), 50);
             break;
         case 4:
             enemy = new RegularArcher();
-            console.log("L'enemig és un Arquer Mitjà");
+            await TerminalUtils.typewriter("L'enemig és un " + TerminalUtils.color("Arquer Mitjà", COLOR.regularArcher), 50);
             break;
     }
     return enemy;

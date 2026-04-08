@@ -5,7 +5,7 @@ class HumanPaladin extends Character {
      * Constructor de la classe HumanPaladin, que hereta de Character i estableix els atributs específics d'aquesta classe
      */
     constructor() {
-        super("Paladí Humà", 75, 25, 10);
+        super("HumanPaladin", "Paladí Humà", 75, 25, 10);
     }
 
     /**
