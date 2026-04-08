@@ -53,11 +53,16 @@ function getPath(characterType){
  * @param {number} damage_received - El dany total rebut pel jugador
     * @description Guarda les estadístiques de la partida en un fitxer de text
  */
-function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received,characterType) {
-let paths = getPath(characterType);
+function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received,paths) {
 let pathGame = paths[0];
 let pathTotal = paths[1];
 
+let buffer = fs.readFileSync(carpeta);
+    let contingut = buffer.toString().split(/\r?\n/);
+    contingut.shift();
+    contingut = contingut.join("\n");
+
+    
 }
 
 
