@@ -18,5 +18,5 @@ function acabarPartida() {
     let segonsTotals = parseInt(duracioMs / 1000); 
     let minuts = parseInt(segonsTotals / 60);
     let segons = segonsTotals % 60;
-    return { minuts, segons };
+    return [ minuts, segons ];
 }
