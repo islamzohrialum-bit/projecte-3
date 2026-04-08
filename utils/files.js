@@ -15,9 +15,17 @@ function checkDirectory() {
     }
 }
 
+const HEADERS = {
+    games: "date;time_played;enemy;victory_defeat;final_hp;final_enemy_hp",
+    totals: "total_games;total_victories;total_defeats;total_time_played"
+}
 
+function getPath(characterType){
+    let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1); 
+    let path ="./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";    
+    
 
-
+}
 
 
 /**
