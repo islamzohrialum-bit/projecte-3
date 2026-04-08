@@ -5,15 +5,18 @@ const { RegularArcher,
     HumanPaladin } = require("../class");
 
 
+
+
 let iniciPartida;
+
 function començarPartida() {
-    let iniciPartida = new Date();
-    console.log("Partida iniciada en:", iniciPartida);
+    iniciPartida = new Date();
 }
-function acabarPartida(){
+function acabarPartida() {
     let fiPartida = new Date();
-    let duracio = fiPartida - iniciPartida;
-    let segons = duracio / 1000;
-    console.log("Partida acabada en" + fiPartida);
-    console-log("Duració" + segons + "segons");
+    let duracioMs = fiPartida - iniciPartida;
+    let segonsTotals = parseInt(duracioMs / 1000); 
+    let minuts = parseInt(segonsTotals / 60);
+    let segons = segonsTotals % 60;
+    return { minuts, segons };
 }
