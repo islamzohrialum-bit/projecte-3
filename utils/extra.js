@@ -20,3 +20,5 @@ function acabarPartida() {
     let segons = segonsTotals % 60;
     return [ minuts, segons ];
 }
+
+
