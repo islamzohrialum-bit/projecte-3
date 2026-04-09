@@ -26,6 +26,14 @@ async function createCharacter(characterOption, typewriterSpeed) {
             character = new RegularArcher();
             await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Arquer Mitjà", COLOR.regularArcher), typewriterSpeed);
             break;
+        case "0":
+            await TerminalUtils.typewriter("Tornant al menú principal...", typewriterSpeed);
+            await TerminalUtils.espera(1000);
+            break;
+        default:
+            await TerminalUtils.typewriter("Opció no vàlida, torna a intentar-ho", typewriterSpeed);
+            await TerminalUtils.espera(1000);
+            break;
     }
     return character;
 }

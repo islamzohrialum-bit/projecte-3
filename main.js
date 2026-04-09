@@ -36,7 +36,7 @@ async function main() {
                 console.log("Té un total de " + victories + "un total de derrotes de " + defeats);
                 break;
             case "3":
-                if (character === undefined) {
+                while (character === undefined) {
                     await TerminalUtils.typewriter("No has creat cap personatge", typewriterSpeed);
                     await TerminalUtils.typewriter("Entrant al menú de creació de personatge...", typewriterSpeed);
                     await TerminalUtils.espera(1000);
