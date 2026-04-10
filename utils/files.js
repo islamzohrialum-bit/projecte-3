@@ -51,18 +51,28 @@ function getPath(characterType){
  * @param {number} final_enemy_hp - La vida de l'enemig
  * @param {number} total_damage - El dany total causat pel jugador
  * @param {number} damage_received - El dany total rebut pel jugador
+ * @param {number} max_healing - La curacio total rebuda pel jugador
+ * @param {string} paths - El path dels arxius .csv on es guardaran les estadistiques
     * @description Guarda les estadístiques de la partida en un fitxer de text
  */
-function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received,paths) {
+function saveData(date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received, max_healing, paths) {
 let pathGame = paths[0];
 let pathTotal = paths[1];
 
-let buffer = fs.readFileSync(carpeta);
-    let contingut = buffer.toString().split(/\r?\n/);
-    contingut.shift();
-    contingut = contingut.join("\n");
+let buffer = fs.readFileSync(pathGame);
+let content = buffer.toString().split(/\r?\n/);
+let head = content.shift();
+content = content.join("\n");
 
-    
+let Data = [date, time_played, enemy, victory_defeat, final_hp, final_enemy_hp, total_damage, damage_received, max_healing]
+Data = Data.join(";");
+
+
+let newGameFile = head + "\n" + gameData + "\n" + content;
+
+fs.writeFileSync(pathGame, newGameFile)
+
+return "S'ha guardat correctament la partida";
 }
 
 
