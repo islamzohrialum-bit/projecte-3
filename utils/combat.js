@@ -99,6 +99,7 @@ async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, def
         );
         await TerminalUtils.espera(waitTime);
     }
+    console.log();
 }
 
 /**

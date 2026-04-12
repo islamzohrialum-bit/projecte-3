@@ -3,6 +3,7 @@ const { TerminalUtils } = require("./terminalUtils/TerminalUtils.js");
 const UTILS = require("./utils/index.js");
 const { COLOR } = require("./utils/colors.js");
 const fs = require("fs");
+const { time } = require("console");
 
 async function main() {
     let character;
@@ -18,15 +19,17 @@ async function main() {
     let enemyHp;
     const typewriterSpeed = 40;
     const waitTime = 2000;
-
+    
+    console.clear();
     await TerminalUtils.typewriter(TerminalUtils.color("Benvingut al joc de combats!", COLOR.menuTitle), typewriterSpeed);
-    await TerminalUtils.typewriter(TerminalUtils.color("Crea un personatge per començar.", COLOR.menuOption), typewriterSpeed);
     await TerminalUtils.espera(waitTime);
 
     do {
+        console.clear();
         options = UTILS.menu(character);
         switch (options) {
             case "1":
+                console.clear();
                 character = await UTILS.createCharacter(UTILS.showCharacterMenu(), typewriterSpeed);
                 if (character !== undefined) {
                     UTILS.checkDirectory(character.fileType); // crea els directoris si no existeixen
@@ -34,21 +37,28 @@ async function main() {
                 break;
 
             case "2":
-                // Primer escull el personatge
+                console.clear();
                 let statsCharacterOption = UTILS.showCharacterMenu();
-                if (statsCharacterOption === "0") break; // torna al menú si prem enrere
+                if (statsCharacterOption === "0") break;
 
-                let statsCharacterType = UTILS.getCharacterType(statsCharacterOption); // obté el tipus
+                console.clear();
+                let statsCharacterType = UTILS.getCharacterType(statsCharacterOption);
                 let statsPaths = UTILS.getPath(statsCharacterType);
 
-                // escull què vol veure
+                console.clear();
                 let statsOption = UTILS.showStadisticsMenu();
                 switch (statsOption) {
                     case "1":
+                        console.clear();
                         UTILS.showStadistics(statsPaths.pathGame);
                         break;
                     case "2":
+                        console.clear();
                         UTILS.showTotalStadistics(statsPaths.pathTotal);
+                        break;
+                    case "3":
+                        console.clear();
+                        UTILS.showGamesPerCharacter();
                         break;
                     case "0":
                         break;
@@ -57,11 +67,13 @@ async function main() {
 
             case "3":
                 if (character === undefined) {
+                    console.clear();
                     await TerminalUtils.typewriter(
                         TerminalUtils.color("No has creat cap personatge encara!", COLOR.defeat),
                         typewriterSpeed
                     );
                     await TerminalUtils.espera(waitTime);
+                    console.clear();
                     character = await UTILS.createCharacter(UTILS.showCharacterMenu(), typewriterSpeed);
                     if (character !== undefined) {
                         UTILS.checkDirectory(character.fileType); // crea els directoris si no existeixen
@@ -93,7 +105,9 @@ async function main() {
                     typewriterSpeed
                 );
                 await TerminalUtils.espera(waitTime);
+                console.clear();
                 let startTime = UTILS.startTimer();
+
                 do {
                     await TerminalUtils.typewriter(
                         attacker === character
@@ -115,7 +129,7 @@ async function main() {
 
                     [attacker, defender] = [defender, attacker];
 
-                    await TerminalUtils.espera(200);
+                    await TerminalUtils.espera(waitTime);
 
                     if (character.hp <= 0 && enemy.hp <= 0) {
                         await TerminalUtils.typewriter(TerminalUtils.color("Els dos heu mort! L'enemic guanya.", COLOR.defeat), typewriterSpeed);
@@ -141,11 +155,13 @@ async function main() {
                     " de dany i has rebut un total de " + TerminalUtils.color(enemyDamage, COLOR.damageRecv) + " de dany",
                     typewriterSpeed
                 );
-                await TerminalUtils.typewriter(
-                    "T'has curat un total de " + TerminalUtils.color(totalHealing, COLOR.healing) + " de vida",
-                    typewriterSpeed
-                );
-                await TerminalUtils.espera(500);
+                if (totalHealing > 0) {
+                    await TerminalUtils.typewriter(
+                        "T'has curat un total de " + TerminalUtils.color(totalHealing, COLOR.healing) + " de vida",
+                        typewriterSpeed
+                    );
+                }
+                await TerminalUtils.espera(waitTime);
 
                 // Guardar estadístiques
                 let gamePaths = UTILS.getPath(character.fileType);
@@ -156,6 +172,8 @@ async function main() {
                 character = await UTILS.createCharacter(character.fileType, typewriterSpeed);
 
                 await TerminalUtils.espera(waitTime);
+
+                prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
                 break;
 
             case "0":
@@ -170,7 +188,7 @@ async function main() {
                     TerminalUtils.color("Opció no vàlida. Torna a intentar-ho.", COLOR.defeat),
                     typewriterSpeed
                 );
-                await TerminalUtils.espera(1000);
+                await TerminalUtils.espera(waitTime);
                 break;
         }
     } while (options !== "0");

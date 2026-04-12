@@ -96,6 +96,8 @@ function showCharacterMenu() {
  */
 function showStadistics(statsFile) {
     if (!fs.existsSync(statsFile)) {
+
+        console.log();
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
         TerminalUtils.write("║  ", COLOR.menuBorder);
         TerminalUtils.write("No hi ha partides registrades.", COLOR.defeat);
@@ -109,6 +111,8 @@ function showStadistics(statsFile) {
     let validLines = lines.slice(1).filter(line => line.trim());
 
     if (validLines.length === 0) {
+
+        console.log();
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
         TerminalUtils.write("║  ", COLOR.menuBorder);
         TerminalUtils.write("Encara no has jugat cap partida.", COLOR.defeat);
@@ -121,17 +125,18 @@ function showStadistics(statsFile) {
     let counter = 0;
 
     while (counter < validLines.length && counter < max) {
+
         let fields = validLines[counter].split(";");
         let game = {
-            date:           fields[0],
-            timePlayed:     fields[1],
-            enemy:          fields[2],
-            victoryDefeat:  fields[3],
-            hp:             fields[4],
-            enemyHp:        fields[5],
-            totalDamage:    fields[6],
+            date: fields[0],
+            timePlayed: fields[1],
+            enemy: fields[2],
+            victoryDefeat: fields[3],
+            hp: fields[4],
+            enemyHp: fields[5],
+            totalDamage: fields[6],
             damageReceived: fields[7],
-            totalHealing:   fields[8]
+            totalHealing: fields[8]
         };
 
         TerminalUtils.log("Partida " + (counter + 1) + ":", COLOR.menuTitle);
@@ -165,12 +170,13 @@ function showStadistics(statsFile) {
         counter++;
 
         if (counter < validLines.length && counter < max) {
+            console.log();
             TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
             prompt(TerminalUtils.color("  ENTER per a la següent partida...", COLOR.menuOption));
             TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
         }
     }
-
+    console.log();
     prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
 }
 
@@ -180,18 +186,22 @@ function showStadistics(statsFile) {
  */
 function showTotalStadistics(totalStatsFile) {
     if (!fs.existsSync(totalStatsFile)) {
+
+        console.log();
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("No hi ha estadístiques totals.", COLOR.defeat);
-        TerminalUtils.log("  ║", COLOR.menuBorder);
+        TerminalUtils.write("║    ", COLOR.menuBorder);
+        TerminalUtils.write("No hi ha estadístiques.", COLOR.defeat);
+        TerminalUtils.log("    ║", COLOR.menuBorder);
         TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
         return;
     }
 
     let buffer = fs.readFileSync(totalStatsFile);
-    let lines  = buffer.toString().split(/\r?\n/);
+    let lines = buffer.toString().split(/\r?\n/);
 
     if (lines.length < 2 || !lines[1].trim()) {
+
+        console.log();
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
         TerminalUtils.write("║  ", COLOR.menuBorder);
         TerminalUtils.write("Encara no hi ha estadístiques.", COLOR.defeat);
@@ -202,13 +212,14 @@ function showTotalStadistics(totalStatsFile) {
 
     let fields = lines[1].split(";");
     let stats = {
-        totalGames:      fields[0],
-        percVictories:   fields[1],
+        totalGames: fields[0],
+        percVictories: fields[1],
         totalTimePlayed: fields[2],
-        totalDamage:     fields[3],
-        avgDamage:       fields[4]
+        totalDamage: fields[3],
+        avgDamage: fields[4]
     };
 
+    console.log();
     TerminalUtils.log("ESTADÍSTIQUES TOTALS", COLOR.menuTitle);
     TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
 
@@ -228,13 +239,14 @@ function showTotalStadistics(totalStatsFile) {
     TerminalUtils.log(TerminalUtils.color(stats.avgDamage, COLOR.damageDealt));
 
     TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+    console.log();
     prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
 }
 
 /**
  * @returns {String} L'opció escollida per l'usuari
  * @description Mostra el menú d'estadístiques amb les opcions de veure
- * les últimes partides o les estadístiques totals del personatge
+ * les últimes partides, les estadístiques totals o les partides per personatge
  */
 function showStadisticsMenu() {
     console.log();
@@ -253,6 +265,10 @@ function showStadisticsMenu() {
     TerminalUtils.log("    ║", COLOR.menuBorder);
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
+    TerminalUtils.write("3.  Partides per personatge", COLOR.menuOption);
+    TerminalUtils.log("  ║", COLOR.menuBorder);
+
+    TerminalUtils.write("║  ", COLOR.menuBorder);
     TerminalUtils.write("0.  Enrere", COLOR.menuOption);
     TerminalUtils.log("                  ║", COLOR.menuBorder);
 
@@ -260,7 +276,7 @@ function showStadisticsMenu() {
 
     let option = prompt(TerminalUtils.color("══> ", COLOR.menuBorder));
 
-    while (!["0", "1", "2"].includes(option)) {
+    while (!["0", "1", "2", "3"].includes(option)) {
         TerminalUtils.log("Opció no vàlida. Torna a intentar-ho.", COLOR.defeat);
         option = prompt(TerminalUtils.color("══> ", COLOR.menuBorder));
     }
@@ -268,10 +284,55 @@ function showStadisticsMenu() {
     return option;
 }
 
+/**
+ * @description Mostra el nombre de partides jugades amb cada personatge
+ * llegint el camp total_games de cada arxiu CSV de totals
+ */
+function showGamesPerCharacter() {
+    const characterTypes = ["HumanPaladin", "ElfWizzard", "DwarfWarrior", "RegularArcher"];
+    const characterColors = {
+        HumanPaladin:  COLOR.humanPaladin,
+        ElfWizzard:    COLOR.elfWizzard,
+        DwarfWarrior:  COLOR.dwarfWarrior,
+        RegularArcher: COLOR.regularArcher
+    };
+    const characterNames = {
+        HumanPaladin:  "Paladí Humà",
+        ElfWizzard:    "Mag Elf",
+        DwarfWarrior:  "Guerrer Nan",
+        RegularArcher: "Arquer Mitjà"
+    };
+
+    TerminalUtils.log("PARTIDES PER PERSONATGE", COLOR.menuTitle);
+    TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+
+    for (let i = 0; i < characterTypes.length; i++) {
+        let characterType = characterTypes[i];
+        let totalPath = "./stadistics/" + characterType + "/total" + characterType + ".csv";
+
+        let games = "0"; // per defecte si no hi ha arxiu
+
+        if (fs.existsSync(totalPath)) {
+            let buffer  = fs.readFileSync(totalPath);
+            let lines   = buffer.toString().split(/\r?\n/);
+            if (lines.length >= 2 && lines[1].trim()) {
+                games = lines[1].split(";")[0]; // total_games és el primer camp
+            }
+        }
+
+        TerminalUtils.write("  " + characterNames[characterType] + ": ", characterColors[characterType]);
+        TerminalUtils.log(TerminalUtils.color(games + " partides", COLOR.menuOption));
+    }
+
+    TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+    prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
+}
+
 module.exports = {
     menu,
     showCharacterMenu,
     showStadisticsMenu,
     showStadistics,
-    showTotalStadistics
+    showTotalStadistics,
+    showGamesPerCharacter
 };
