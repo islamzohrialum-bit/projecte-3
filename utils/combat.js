@@ -47,9 +47,10 @@ function avoidAttack(defender) {
  * @param {Character} attacker El personatge que ataca
  * @param {Character} defender El personatge que defensa
  * @param {Number} typewriterSpeed Velocitat del typewriter
+ * @param {Number} waitTime Temps d'espera entre missatges
  * @description Mostra per pantalla els resultats d'un torn de combat
  */
-async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, defender, typewriterSpeed) {
+async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, defender, typewriterSpeed, waitTime) {
     if (damage !== 0) {
         await TerminalUtils.typewriter(
             isPlayer
@@ -57,14 +58,14 @@ async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, def
                 : "L'enemig t'ha causat " + TerminalUtils.color(damage, COLOR.damageRecv) + " de dany",
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
         await TerminalUtils.typewriter(
             isPlayer
                 ? "La vida de l'enemig és de " + TerminalUtils.color(defender.hp, COLOR.hpEnemy)
                 : "La teva vida és de " + TerminalUtils.color(defender.hp, COLOR.hpCharacter),
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
     }
     if (healing !== 0) {
         await TerminalUtils.typewriter(
@@ -73,14 +74,14 @@ async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, def
                 : "L'enemig s'ha curat " + TerminalUtils.color(healing, COLOR.healing) + " de vida",
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
         await TerminalUtils.typewriter(
             isPlayer
                 ? "La teva vida és de " + TerminalUtils.color(attacker.hp, COLOR.hpCharacter)
                 : "La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, COLOR.hpEnemy),
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
     }
     if (ownDamage !== 0) {
         await TerminalUtils.typewriter(
@@ -89,14 +90,14 @@ async function showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, def
                 : "L'enemig ha rebut " + TerminalUtils.color(ownDamage, COLOR.damageDealt) + " de dany en el procés",
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
         await TerminalUtils.typewriter(
             isPlayer
                 ? "La teva vida és de " + TerminalUtils.color(attacker.hp, COLOR.hpCharacter)
                 : "La vida de l'enemig és de " + TerminalUtils.color(attacker.hp, COLOR.hpEnemy),
             typewriterSpeed
         );
-        await TerminalUtils.espera(500);
+        await TerminalUtils.espera(waitTime);
     }
 }
 
@@ -127,7 +128,7 @@ async function executeTurn(attacker, defender, character, ability, typewriterSpe
 
     const [damage, healing, ownDamage] = infoRound;
 
-    await showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, defender, typewriterSpeed);
+    await showRoundInfo(isPlayer, damage, healing, ownDamage, attacker, defender, typewriterSpeed, 1500);
 
     return [damage, healing, ownDamage];
 }

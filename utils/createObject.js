@@ -18,24 +18,24 @@ async function createCharacter(characterOption, typewriterSpeed) {
     let character = undefined;
     switch (characterOption) {
         case "1":
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Paladí Humà", COLOR.humanPaladin), typewriterSpeed);
         case "HumanPaladin":
             character = new HumanPaladin();
-            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Paladí Humà", COLOR.humanPaladin), typewriterSpeed);
             break;
         case "2":
+            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Mag Elf", COLOR.elfWizzard), typewriterSpeed);
         case "ElfWizzard":
             character = new ElfWizzard();
-            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Mag Elf", COLOR.elfWizzard), typewriterSpeed);
             break;
-        case "3":
+        case "3": 
+        await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Guerrer Nan", COLOR.dwarfWarrior), typewriterSpeed);
         case "DwarfWarrior":
             character = new DwarfWarrior();
-            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Guerrer Nan", COLOR.dwarfWarrior), typewriterSpeed);
             break;
         case "4":
+        await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Arquer Mitjà", COLOR.regularArcher), typewriterSpeed);
         case "RegularArcher":
             character = new RegularArcher();
-            await TerminalUtils.typewriter("El teu personatge és un " + TerminalUtils.color("Arquer Mitjà", COLOR.regularArcher), typewriterSpeed);
             break;
     }
     return character;

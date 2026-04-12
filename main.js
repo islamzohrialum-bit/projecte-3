@@ -17,10 +17,11 @@ async function main() {
     let characterHp;
     let enemyHp;
     const typewriterSpeed = 40;
+    const waitTime = 2000;
 
     await TerminalUtils.typewriter(TerminalUtils.color("Benvingut al joc de combats!", COLOR.menuTitle), typewriterSpeed);
     await TerminalUtils.typewriter(TerminalUtils.color("Crea un personatge per començar.", COLOR.menuOption), typewriterSpeed);
-    await TerminalUtils.espera(1000);
+    await TerminalUtils.espera(waitTime);
 
     do {
         options = UTILS.menu(character);
@@ -38,7 +39,7 @@ async function main() {
                         TerminalUtils.color("No has creat cap personatge encara!", COLOR.defeat),
                         typewriterSpeed
                     );
-                    await TerminalUtils.espera(1000);
+                    await TerminalUtils.espera(waitTime);
                     break;
                 }
                 let paths = UTILS.getPath(character.fileType);
@@ -52,11 +53,11 @@ async function main() {
                         TerminalUtils.color("No has creat cap personatge encara!", COLOR.defeat),
                         typewriterSpeed
                     );
-                    await TerminalUtils.espera(1000);
+                    await TerminalUtils.espera(waitTime);
                     character = await UTILS.createCharacter(UTILS.showCharacterMenu(), typewriterSpeed);
                     if (character !== undefined) {
                         UTILS.checkDirectory(character.fileType); // crea els directoris si no existeixen
-                    }
+                    } else break;
                 }
 
                 // Reset de variables de combat
@@ -69,9 +70,9 @@ async function main() {
                     TerminalUtils.color("Seleccionant enemig...", COLOR.turnEnemy),
                     typewriterSpeed
                 );
-                await TerminalUtils.espera(1000);
+                await TerminalUtils.espera(waitTime);
                 enemy = await UTILS.createEnemy(typewriterSpeed);
-                await TerminalUtils.espera(1000);
+                await TerminalUtils.espera(waitTime);
 
                 attacker = UTILS.compareSpd(character, enemy) ? character : enemy;
                 defender = attacker === character ? enemy : character;
@@ -83,7 +84,7 @@ async function main() {
                         : TerminalUtils.color("L'enemic ataca primer!", COLOR.turnEnemy),
                     typewriterSpeed
                 );
-                await TerminalUtils.espera(1000);
+                await TerminalUtils.espera(waitTime);
                 let startTime = UTILS.startTimer();
                 do {
                     await TerminalUtils.typewriter(
@@ -146,7 +147,7 @@ async function main() {
 
                 character = await UTILS.createCharacter(character.fileType, typewriterSpeed);
 
-                await TerminalUtils.espera(1000);
+                await TerminalUtils.espera(waitTime);
                 break;
 
             case "0":
@@ -161,7 +162,7 @@ async function main() {
                     TerminalUtils.color("Opció no vàlida. Torna a intentar-ho.", COLOR.defeat),
                     typewriterSpeed
                 );
-                await TerminalUtils.espera(500);
+                await TerminalUtils.espera(1000);
                 break;
         }
     } while (options !== "0");
