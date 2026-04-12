@@ -98,11 +98,9 @@ function showStadistics(statsFile) {
     if (!fs.existsSync(statsFile)) {
 
         console.log();
-        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("No hi ha partides registrades.", COLOR.defeat);
-        TerminalUtils.log("  ║", COLOR.menuBorder);
-        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        TerminalUtils.log("═══════════════════════════════", COLOR.menuBorder);
+        TerminalUtils.log(" No hi ha partides registrades", COLOR.defeat);
+        TerminalUtils.log("═══════════════════════════════", COLOR.menuBorder);
         return;
     }
 
@@ -113,11 +111,10 @@ function showStadistics(statsFile) {
     if (validLines.length === 0) {
 
         console.log();
-        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Encara no has jugat cap partida.", COLOR.defeat);
-        TerminalUtils.log(" ║", COLOR.menuBorder);
-        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        TerminalUtils.log("════════════════════════════════", COLOR.menuBorder);
+        TerminalUtils.log(" Encara no has jugat cap partida", COLOR.defeat);
+        TerminalUtils.log("════════════════════════════════", COLOR.menuBorder);
+        prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
         return;
     }
 
@@ -188,11 +185,10 @@ function showTotalStadistics(totalStatsFile) {
     if (!fs.existsSync(totalStatsFile)) {
 
         console.log();
-        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-        TerminalUtils.write("║    ", COLOR.menuBorder);
-        TerminalUtils.write("No hi ha estadístiques.", COLOR.defeat);
-        TerminalUtils.log("    ║", COLOR.menuBorder);
-        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        TerminalUtils.log("════════════════════════", COLOR.menuBorder);
+        TerminalUtils.log(" No hi ha estadístiques", COLOR.defeat);
+        TerminalUtils.log("════════════════════════", COLOR.menuBorder);
+        prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
         return;
     }
 
@@ -202,11 +198,10 @@ function showTotalStadistics(totalStatsFile) {
     if (lines.length < 2 || !lines[1].trim()) {
 
         console.log();
-        TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Encara no hi ha estadístiques.", COLOR.defeat);
-        TerminalUtils.log("  ║", COLOR.menuBorder);
-        TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
+        TerminalUtils.log("═══════════════════════════════", COLOR.menuBorder);
+        TerminalUtils.log(" Encara no hi ha estadístiques", COLOR.defeat);
+        TerminalUtils.log("═══════════════════════════════", COLOR.menuBorder);
+        prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
         return;
     }
 
@@ -266,7 +261,7 @@ function showStadisticsMenu() {
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
     TerminalUtils.write("3.  Partides per personatge", COLOR.menuOption);
-    TerminalUtils.log("  ║", COLOR.menuBorder);
+    TerminalUtils.log(" ║", COLOR.menuBorder);
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
     TerminalUtils.write("0.  Enrere", COLOR.menuOption);

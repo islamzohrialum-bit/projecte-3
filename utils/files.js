@@ -1,8 +1,8 @@
 const fs = require("fs");
 
 const HEADERS = {
-    games:  "date;time_played;enemy;victory_defeat;final_hp;final_enemy_hp;total_damage;damage_received;total_healing",
-    totals: "total_games;total_victories;total_defeats;total_time_played"
+    games:  "date;time_played;enemy;victory_defeat;hp;enemy_hp;total_damage;damage_received;healing",
+    totals: "total_games;%victories;total_time_played;total_damage;avgDamage"
 }
 
 /**
