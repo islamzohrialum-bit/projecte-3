@@ -34,17 +34,25 @@ async function main() {
                 break;
 
             case "2":
-                if (character === undefined) {
-                    await TerminalUtils.typewriter(
-                        TerminalUtils.color("No has creat cap personatge encara!", COLOR.defeat),
-                        typewriterSpeed
-                    );
-                    await TerminalUtils.espera(waitTime);
-                    break;
+                // Primer escull el personatge
+                let statsCharacterOption = UTILS.showCharacterMenu();
+                if (statsCharacterOption === "0") break; // torna al menú si prem enrere
+
+                let statsCharacterType = UTILS.getCharacterType(statsCharacterOption); // obté el tipus
+                let statsPaths = UTILS.getPath(statsCharacterType);
+
+                // escull què vol veure
+                let statsOption = UTILS.showStadisticsMenu();
+                switch (statsOption) {
+                    case "1":
+                        UTILS.showStadistics(statsPaths.pathGame);
+                        break;
+                    case "2":
+                        UTILS.showTotalStadistics(statsPaths.pathTotal);
+                        break;
+                    case "0":
+                        break;
                 }
-                let paths = UTILS.getPath(character.fileType);
-                UTILS.showStadistics(paths.pathGame);           // últimes partides
-                UTILS.showTotalStadistics(paths.pathTotal);     // estadístiques totals
                 break;
 
             case "3":
@@ -124,7 +132,7 @@ async function main() {
                     enemyHp = Math.max(0, enemy.hp);
 
                 } while (character.hp > 0 && enemy.hp > 0);
-                
+
                 let timePlayed = UTILS.stopTimer(startTime);
 
                 // Resum final del combat

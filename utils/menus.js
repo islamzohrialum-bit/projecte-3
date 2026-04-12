@@ -104,9 +104,9 @@ function showStadistics(statsFile) {
         return;
     }
 
-    let buffer     = fs.readFileSync(statsFile);
-    let lines      = buffer.toString().split(/\r?\n/);
-    let validLines = lines.slice(1).filter(line => line.trim()); // ✅ ignora línies buides
+    let buffer = fs.readFileSync(statsFile);
+    let lines = buffer.toString().split(/\r?\n/);
+    let validLines = lines.slice(1).filter(line => line.trim());
 
     if (validLines.length === 0) {
         TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
@@ -117,14 +117,8 @@ function showStadistics(statsFile) {
         return;
     }
 
-    let max     = 10;
+    let max = 10;
     let counter = 0;
-
-    TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-    TerminalUtils.write("║      ", COLOR.menuBorder);
-    TerminalUtils.write("ÚLTIMES PARTIDES", COLOR.menuTitle);
-    TerminalUtils.log("      ║", COLOR.menuBorder);
-    TerminalUtils.log("╠══════════════════════════════╣", COLOR.menuBorder);
 
     while (counter < validLines.length && counter < max) {
         let fields = validLines[counter].split(";");
@@ -140,56 +134,43 @@ function showStadistics(statsFile) {
             totalHealing:   fields[8]
         };
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Data:        ", COLOR.menuTitle);
-        TerminalUtils.log(game.date + "          ║", COLOR.menuOption);
+        TerminalUtils.log("Partida " + (counter + 1) + ":", COLOR.menuTitle);
+        TerminalUtils.write("  Data:        ", COLOR.menuTitle);
+        TerminalUtils.log(game.date, COLOR.menuOption);
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Temps:       ", COLOR.menuTitle);
-        TerminalUtils.log(game.timePlayed + " segons       ║", COLOR.menuOption);
+        TerminalUtils.write("  Temps:       ", COLOR.menuTitle);
+        TerminalUtils.log(game.timePlayed + " segons", COLOR.menuOption);
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Enemic:      ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.enemy, COLOR.enemyName) + "             ║", COLOR.menuBorder);
+        TerminalUtils.write("  Enemic:      ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.enemy, COLOR.enemyName));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Resultat:    ", COLOR.menuTitle);
-        TerminalUtils.log(
-            TerminalUtils.color(game.victoryDefeat, game.victoryDefeat === "Victoria" ? COLOR.victory : COLOR.defeat) + "          ║",
-            COLOR.menuBorder
-        );
+        TerminalUtils.write("  Resultat:    ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.victoryDefeat, game.victoryDefeat === "Victoria" ? COLOR.victory : COLOR.defeat));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("HP final:    ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.hp, COLOR.hpCharacter) + "                    ║", COLOR.menuBorder);
+        TerminalUtils.write("  HP final:    ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.hp, COLOR.hpCharacter));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("HP enemic:   ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.enemyHp, COLOR.hpEnemy) + "                    ║", COLOR.menuBorder);
+        TerminalUtils.write("  HP enemic:   ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.enemyHp, COLOR.hpEnemy));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Dany causat: ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.totalDamage, COLOR.damageDealt) + "                    ║", COLOR.menuBorder);
+        TerminalUtils.write("  Dany causat: ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.totalDamage, COLOR.damageDealt));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Dany rebut:  ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.damageReceived, COLOR.damageRecv) + "                    ║", COLOR.menuBorder);
+        TerminalUtils.write("  Dany rebut:  ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.damageReceived, COLOR.damageRecv));
 
-        TerminalUtils.write("║  ", COLOR.menuBorder);
-        TerminalUtils.write("Curació:     ", COLOR.menuTitle);
-        TerminalUtils.log(TerminalUtils.color(game.totalHealing, COLOR.healing) + "                    ║", COLOR.menuBorder);
+        TerminalUtils.write("  Curació:     ", COLOR.menuTitle);
+        TerminalUtils.log(TerminalUtils.color(game.totalHealing, COLOR.healing));
 
         counter++;
 
         if (counter < validLines.length && counter < max) {
-            TerminalUtils.log("╠══════════════════════════════╣", COLOR.menuBorder);
-            TerminalUtils.write("║  ", COLOR.menuBorder);
-            prompt(TerminalUtils.color("ENTER per a la següent partida ", COLOR.menuOption) + TerminalUtils.color("║", COLOR.menuBorder));
-            TerminalUtils.log("╠══════════════════════════════╣", COLOR.menuBorder);
+            TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+            prompt(TerminalUtils.color("  ENTER per a la següent partida...", COLOR.menuOption));
+            TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
         }
     }
 
-    TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
     prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
 }
 
@@ -222,40 +203,75 @@ function showTotalStadistics(totalStatsFile) {
     let fields = lines[1].split(";");
     let stats = {
         totalGames:      fields[0],
-        totalVictories:  fields[1],
-        totalDefeats:    fields[2],
-        totalTimePlayed: fields[3]
+        percVictories:   fields[1],
+        totalTimePlayed: fields[2],
+        totalDamage:     fields[3],
+        avgDamage:       fields[4]
     };
 
+    TerminalUtils.log("ESTADÍSTIQUES TOTALS", COLOR.menuTitle);
+    TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+
+    TerminalUtils.write("  Partides totals:   ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalGames, COLOR.menuOption));
+
+    TerminalUtils.write("  % Victòries:       ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.percVictories + "%", COLOR.victory));
+
+    TerminalUtils.write("  Temps total:       ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalTimePlayed + " segons", COLOR.menuOption));
+
+    TerminalUtils.write("  Dany total:        ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.totalDamage, COLOR.damageDealt));
+
+    TerminalUtils.write("  Dany mitjà:        ", COLOR.menuTitle);
+    TerminalUtils.log(TerminalUtils.color(stats.avgDamage, COLOR.damageDealt));
+
+    TerminalUtils.log("──────────────────────────────", COLOR.menuBorder);
+    prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
+}
+
+/**
+ * @returns {String} L'opció escollida per l'usuari
+ * @description Mostra el menú d'estadístiques amb les opcions de veure
+ * les últimes partides o les estadístiques totals del personatge
+ */
+function showStadisticsMenu() {
+    console.log();
     TerminalUtils.log("╔══════════════════════════════╗", COLOR.menuBorder);
-    TerminalUtils.write("║    ", COLOR.menuBorder);
-    TerminalUtils.write("ESTADÍSTIQUES TOTALS", COLOR.menuTitle);
-    TerminalUtils.log("    ║", COLOR.menuBorder);
+    TerminalUtils.write("║      ", COLOR.menuBorder);
+    TerminalUtils.write("MENÚ ESTADÍSTIQUES", COLOR.menuTitle);
+    TerminalUtils.log("      ║", COLOR.menuBorder);
     TerminalUtils.log("╠══════════════════════════════╣", COLOR.menuBorder);
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
-    TerminalUtils.write("Partides totals: ", COLOR.menuTitle);
-    TerminalUtils.log(TerminalUtils.color(stats.totalGames, COLOR.menuOption) + "        ║", COLOR.menuBorder);
+    TerminalUtils.write("1.  Últimes 10 partides", COLOR.menuOption);
+    TerminalUtils.log("     ║", COLOR.menuBorder);
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
-    TerminalUtils.write("Victòries:       ", COLOR.menuTitle);
-    TerminalUtils.log(TerminalUtils.color(stats.totalVictories, COLOR.victory) + "        ║", COLOR.menuBorder);
+    TerminalUtils.write("2.  Estadístiques totals", COLOR.menuOption);
+    TerminalUtils.log("    ║", COLOR.menuBorder);
 
     TerminalUtils.write("║  ", COLOR.menuBorder);
-    TerminalUtils.write("Derrotes:        ", COLOR.menuTitle);
-    TerminalUtils.log(TerminalUtils.color(stats.totalDefeats, COLOR.defeat) + "        ║", COLOR.menuBorder);
-
-    TerminalUtils.write("║  ", COLOR.menuBorder);
-    TerminalUtils.write("Temps total:     ", COLOR.menuTitle);
-    TerminalUtils.log(TerminalUtils.color(stats.totalTimePlayed, COLOR.menuOption) + " segons  ║", COLOR.menuBorder);
+    TerminalUtils.write("0.  Enrere", COLOR.menuOption);
+    TerminalUtils.log("                  ║", COLOR.menuBorder);
 
     TerminalUtils.log("╚══════════════════════════════╝", COLOR.menuBorder);
-    prompt(TerminalUtils.color("  ENTER per tornar al menú...  ", COLOR.menuOption));
+
+    let option = prompt(TerminalUtils.color("══> ", COLOR.menuBorder));
+
+    while (!["0", "1", "2"].includes(option)) {
+        TerminalUtils.log("Opció no vàlida. Torna a intentar-ho.", COLOR.defeat);
+        option = prompt(TerminalUtils.color("══> ", COLOR.menuBorder));
+    }
+
+    return option;
 }
 
 module.exports = {
     menu,
     showCharacterMenu,
+    showStadisticsMenu,
     showStadistics,
     showTotalStadistics
 };
