@@ -57,7 +57,7 @@ async function main() {
                     );
 
                     const ability = UTILS.attackElection();
-                    const isPlayer = attacker === character;
+                    const isPlayer = attacker === character; // boolean
                     const [damage, healing, ownDamage] = await UTILS.executeTurn(attacker, defender, character, ability, typewriterSpeed);
 
                     if (isPlayer) {

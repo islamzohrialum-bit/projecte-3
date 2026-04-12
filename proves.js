@@ -1,48 +1,54 @@
-let array = [1, 2, 3, 4, 5];
-let num = 10;
+function totalCharactersStadistics(characterType) {
 
-// function numeros(...valores) {
-//     console.log(valores);
-// }
-// numeros(array);
+    let totalGames;
+    let totalVictories = 0;
+    let totalTime = 0;
+    let totalDamage = 0;
 
-console.log(num.length);
-console.log(array.length);
+    let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1);
+    let path = "./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";
+    let totalPath = "./stadistics/" + characterType + "/total" + characterType + ".csv";
+    let buffer = fs.readFileSync(path);
+    let content = buffer.toString().split(/\r?\n/);
+    let header = content.shift(); // Elimino la línea de encabezado y la guardo en una variable
 
-function estadistiquesPersonatge(arrayCharacters) {
-    let total_games = 0;
-    let total_victories = 0;
-    let total_time = 0;
-    let total_damage = 0;
+    totalGames = content.length;
 
-    for (let i = 0; i < arrayCharacters.length; i++) {
+    characterData = content.map(line => line.split(";")); // Divido cada línea en un array de datos
 
-        if (arrayCharacters[i] === "total") continue;
+    for (let i = 0; i < characterData.length; i++) {
 
-        let buffer = fs.readFileSync("./personajes/" + arrayCharacters[i]);
-        let contingut = buffer.toString().split(/\r?\n/);
-
-        total_games += contingut.length;
-
-        for (let j = 0; j < contingut.length; j++) {
-            let dades = contingut[j].split(";");
-
-            if (dades[0] == "win") total_victories++;
-
-            total_time += Number(dades[1]);
-            total_damage += Number(dades[2]);
+        for (let j = 0; j < characterData[i].length; j++) {
+            if (j === 1) {
+                let time = characterData[i][j].split(":");
+                let timeInSeconds = Number(time[0]) * 60 + Number(time[1]);
+                totalTime += timeInSeconds;
+            } else if (j === 3) {
+                if (characterData[i][j] === "Victory") totalVictories++;
+            } else if (j === 6) {
+                totalDamage += Number(characterData[i][j]);
+            }
         }
+
     }
+    let percVictories = Math.round((totalVictories / totalGames) * 100);
+    let avgDamage = totalDamage / totalGames;
+    return [
+        totalGames,
+        percVictories,
+        totalTime,
+        totalDamage,
+        avgDamage,
+        totalPath
+    ];
+}
 
-    let percentatge_victories = total_victories / total_games;
-    let avgDamage = total_damage / total_games;
-
-    return {
-        total_games,
-        percentatge_victories,
-        total_time,
-        total_damage,
-        avgDamage
-    };
+function saveTotalCharacterStadistics(stadistics) {
+    let data = stadistics;
+    let buffer = fs.readFileSync(data[5]);
+    let content = buffer.toString().split(/\r?\n/);
+    let header = content.shift();
+    let total = data.join(";");
+    fs.writeFileSync(data[5], header + "\n" + total);
 }
 

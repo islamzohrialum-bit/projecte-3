@@ -91,24 +91,24 @@ class TerminalUtils {
     }
 
     static async typewriter(text, delay = 50) {
-    let i = 0;
+        let i = 0;
 
-    while (i < text.length) {
+        while (i < text.length) {
 
-        if (text[i] === "\x1b") {
-            let end = text.indexOf("m", i);
-            let ansiCode = text.slice(i, end + 1);
-            process.stdout.write(ansiCode);
-            i = end + 1;
-            continue;
+            if (text[i] === "\x1b") {
+                let end = text.indexOf("m", i);
+                let ansiCode = text.slice(i, end + 1);
+                process.stdout.write(ansiCode);
+                i = end + 1;
+                continue;
+            }
+            process.stdout.write(text[i]);
+            await this.espera(delay);
+            i++;
         }
-        process.stdout.write(text[i]);
-        await this.espera(delay);
-        i++;
-    }
 
-    console.log();
-}
+        console.log();
+    }
 
 
     /**
