@@ -6,26 +6,30 @@ const { RegularArcher,
 const fs = require("fs");
 
 /**
- * @description Comprova si existeix el directori "Estadistiques" i el crea si no existeix
+ * @param {String} characterType Tipus de personatge (e.g. "HumanPaladin", "ElfWizzard")
+ * @description Comprova si existeixen els directoris i arxius CSV del personatge
+ * i els crea si no existeixen
  */
 function checkDirectory(characterType) {
     let lowerCharacterType = characterType[0].toLowerCase() + characterType.slice(1);
+    let pathGame =  "./stadistics/" + characterType + "/" + lowerCharacterType + ".csv";
+    let pathTotal = "./stadistics/" + characterType + "/total" + characterType + ".csv";
 
-    if (fs.existsSync("./stadistics")) {
-    } else {
-        fs.mkdirSync("./stadistics")
+    if (!fs.existsSync("./stadistics")) {
+        fs.mkdirSync("./stadistics"); // crea el directori principal
     }
 
-    if (fs.existsSync("./stadistics/" + characterType + "/" + lowerCharacterType + ".csv")) {
-    } else {
-        fs.mkdirSync("./stadistics/" + characterType + "/" + lowerCharacterType + ".csv")
+    if (!fs.existsSync("./stadistics/" + characterType)) {
+        fs.mkdirSync("./stadistics/" + characterType); // crea el directori del personatge
     }
 
-    if (fs.existsSync("./stadistics/" + characterType + "/" + "total" + characterType + ".csv")) {
-    } else {
-        fs.mkdirSync("./stadistics/" + characterType + "/" + "total" + characterType + ".csv")
+    if (!fs.existsSync(pathGame)) {
+        fs.writeFileSync(pathGame, HEADERS.games); // crea el CSV amb la capçalera
     }
 
+    if (!fs.existsSync(pathTotal)) {
+        fs.writeFileSync(pathTotal, HEADERS.totals); // crea el CSV amb la capçalera
+    }
 }
 
 

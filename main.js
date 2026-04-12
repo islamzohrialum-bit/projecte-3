@@ -28,7 +28,7 @@ async function main() {
             case "1":
                 character = await UTILS.createCharacter(UTILS.showCharacterMenu(), typewriterSpeed);
                 if (character !== undefined) {
-                    UTILS.checkDirectory(character.type); // crea els directoris si no existeixen
+                    UTILS.checkDirectory(character.fileType); // crea els directoris si no existeixen
                 }
                 break;
 
@@ -41,7 +41,7 @@ async function main() {
                     await TerminalUtils.espera(1000);
                     break;
                 }
-                let paths = UTILS.getPath(character.type);
+                let paths = UTILS.getPath(character.fileType);
                 UTILS.showStadistics(paths.pathGame);           // últimes partides
                 UTILS.showTotalStadistics(paths.pathTotal);     // estadístiques totals
                 break;
@@ -55,7 +55,7 @@ async function main() {
                     await TerminalUtils.espera(1000);
                     character = await UTILS.createCharacter(UTILS.showCharacterMenu(), typewriterSpeed);
                     if (character !== undefined) {
-                        UTILS.checkDirectory(character.type);
+                        UTILS.checkDirectory(character.fileType); // crea els directoris si no existeixen
                     }
                 }
 
@@ -139,10 +139,10 @@ async function main() {
                 await TerminalUtils.espera(500);
 
                 // Guardar estadístiques
-                let gamePaths = UTILS.getPath(character.type);
+                let gamePaths = UTILS.getPath(character.fileType);
                 let date = new Date().toLocaleDateString();
                 UTILS.saveData(date, timePlayed, enemy.type, victoryDefeat, characterHp, enemyHp, characterDamage, enemyDamage, totalHealing, gamePaths);
-                UTILS.saveTotalCharacterStadistics(UTILS.totalCharactersStadistics(character.type));
+                UTILS.saveTotalCharacterStadistics(UTILS.totalCharactersStadistics(character.fileType));
 
                 character = await UTILS.createCharacter(character.fileType, typewriterSpeed);
 
